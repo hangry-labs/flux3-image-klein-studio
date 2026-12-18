@@ -10,7 +10,7 @@ See the [benchmark results](benchmarks/BENCHMARKS.md), [measurement guide](bench
 
 On a Docker host with NVIDIA GPU access, build and start the studio with `task ui`. Open `http://127.0.0.1:7861`. The compose service uses a separate port and FLUX.3 volume so it can run alongside FLUX.2. It saves outputs in `outputs/`.
 
-Choose **GGUF Q4** or **Nunchaku Lite NVFP4** in **System**. VAE tiling defaults to **Off**. **Always on** applies 512-pixel VAE tiles to each request, and **Per resolution** applies them only to the exact sizes you list. Queued jobs retain the settings they were submitted with.
+Choose **GGUF Q4** or **Nunchaku Lite NVFP4** in **System**. VAE tiling defaults to **Off**. When enabled, it targets 1024×1024 pixel tiles. **Always on** enables it for each request, and **Per resolution** enables it for the exact sizes you list. Queued jobs retain the settings they were submitted with.
 
 ```shell
 task model:download BACKEND=gguf

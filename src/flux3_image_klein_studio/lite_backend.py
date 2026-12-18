@@ -5,7 +5,7 @@ import sys
 from unittest.mock import patch
 
 from .model_assets import lite_assets
-from .model_catalog import KERNEL_REPOSITORY
+from .model_catalog import DEFAULT_VAE_TILE_SIZE, KERNEL_REPOSITORY
 
 KERNEL_FILES = {
     "__init__.py": "d1e7ab23026ebff46f6153f2b8b6004a217b32c78893c67169b41b7c3474ec7b",
@@ -100,6 +100,8 @@ def load_lite(offline):
         devices = {parameter.device.type for parameter in module.parameters()}
         if devices != {"cuda"}:
             raise RuntimeError(f"Expected all {name} parameters on CUDA.")
-    vae.tile_sample_min_size = 512
-    vae.tile_latent_min_size = 512 // (2 ** (len(vae.config.block_out_channels) - 1))
+    vae.tile_sample_min_size = DEFAULT_VAE_TILE_SIZE
+    vae.tile_latent_min_size = DEFAULT_VAE_TILE_SIZE // (
+        2 ** (len(vae.config.block_out_channels) - 1)
+    )
     return pipe, vae

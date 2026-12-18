@@ -17,7 +17,12 @@ from PIL import Image
 
 from .build_info import offline_default
 from .model_assets import gguf_assets
-from .model_catalog import GGUF_RUNTIME_REVISION, MODEL_ID, MODEL_REVISION
+from .model_catalog import (
+    DEFAULT_VAE_TILE_SIZE,
+    GGUF_RUNTIME_REVISION,
+    MODEL_ID,
+    MODEL_REVISION,
+)
 from .studio_worker import references
 
 
@@ -132,8 +137,8 @@ class GGUFWorker:
             "sample_params": {"sample_steps": settings["steps"]},
             "vae_tiling_params": {
                 "enabled": tiling,
-                "tile_size_w": 512,
-                "tile_size_h": 512,
+                "tile_size_w": DEFAULT_VAE_TILE_SIZE,
+                "tile_size_h": DEFAULT_VAE_TILE_SIZE,
             },
             "output_format": "png",
         }

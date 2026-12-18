@@ -1,10 +1,11 @@
-"""Pinned public assets needed by both image variants; no runtime imports."""
+"""Shared backend defaults and pinned public assets; no runtime imports."""
 
 from typing import Literal
 
 Backend = Literal["gguf", "nvfp4"]
 
 DEFAULT_BACKEND = "gguf"
+DEFAULT_VAE_TILE_SIZE = 1024
 BACKENDS = ("gguf", "nvfp4")
 MODEL_ID = "unsloth/flux-3-image-klein-GGUF"
 MODEL_REVISION = "12ef13ce920d53f45fe805093910c899668b9e76"

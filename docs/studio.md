@@ -6,7 +6,7 @@ Use `task ui` from the repository root, then open `http://127.0.0.1:7861`. Compo
 
 Open **System** to select **GGUF Q4** or **Nunchaku Lite NVFP4** and save the choice. GGUF is the default. Lite requires the Linux Blackwell CUDA stack. A backend switch takes effect at job admission, and the queue unloads the previous runtime before starting a job on the other backend.
 
-Tiling defaults to **Off**. Select **Always on** for 512-pixel VAE tiles for every request, or **Per resolution** and enter exact sizes such as `1024x1024, 1536x1536`. The [pilot quality observations](../benchmarks/history/README.md) document the visible color shift and UHD quality concerns. Four steps is the default.
+Tiling defaults to **Off** and targets 1024×1024 pixel tiles when enabled. Select **Always on** for every request, or **Per resolution** and enter exact sizes such as `1536x1024, 1536x1536`. Images that fit within a single tile can be decoded in one pass. Four steps is the default. [Tiling quality and memory results](../benchmarks/history/README.md#tile-size-sweep-on-the-15361536-mug)
 
 The bundled Linux GGUF binary uses CUDA 12.6. On Blackwell, the first render on an empty CUDA cache includes driver compilation as well as model loading. The Compose volume keeps the compiled kernels across worker unloads and container restarts. [NVIDIA Blackwell compatibility guide](https://docs.nvidia.com/cuda/blackwell-compatibility-guide/index.html)
 
