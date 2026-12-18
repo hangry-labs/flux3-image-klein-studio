@@ -1,0 +1,33 @@
+{
+  "run_id": "2026-12-18-pilot-vae-decode",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "reported_total_mib": 16303,
+    "compute_capability": "12.0",
+    "driver": "621.14",
+    "context": "shared Windows/WSL2 workstation"
+  },
+  "source_case_id": "lite-smoke-1536x1536-4steps-vae512-714fb884",
+  "tiled_replay_matches_pipeline": true,
+  "size": [
+    1536,
+    1536
+  ],
+  "tile_size": 512,
+  "overlap": 0.25,
+  "mean_absolute_8bit_channel_difference": 11.758068791142216,
+  "vae_only_cuda_memory": {
+    "untiled": {
+      "start_allocated_mib": 325.11,
+      "peak_allocated_mib": 9003.86
+    },
+    "tiled": {
+      "start_allocated_mib": 357.11,
+      "peak_allocated_mib": 1348.36
+    }
+  },
+  "rgb_sha256": {
+    "untiled": "90c52b6f70c49eac9c811b7457d2ae08ee578e554547b18ef481c110f4e4d148",
+    "tiled": "b6bf41813b49900c44e840052127dd39e3be7307dfb089b40de57798f04e66ee"
+  }
+}

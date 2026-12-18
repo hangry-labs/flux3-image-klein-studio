@@ -1,0 +1,3 @@
+Case,Profile,Resolution,Steps,VAE tile (px),Status,Primary repeat,Second repeat,Changed seed,Changed prompt,Fresh worker,Failure
+gguf-windows-seed-aecf75e1,GGUF · Unsloth encoder,1024×1024,16,,passed,pass,pass,pass,pass,pass,
+lite-seed-8f03ef10,Lite NVFP4 · NF4,1024×1024,16,,failed,fail,fail,pass,pass,fail,Pixel-exact repeat and restart checks failed.

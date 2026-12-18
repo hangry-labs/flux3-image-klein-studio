@@ -1,0 +1,17 @@
+version: '3'
+
+tasks:
+  benchmark:report:
+    desc: Regenerate benchmark tables, CSV exports and charts from the archived measurements
+    cmds:
+      - uv run benchmarks/render.py
+
+  benchmark:plot:
+    desc: Regenerate benchmark charts from the archived measurements
+    cmds:
+      - uv run benchmarks/render.py --plots-only
+
+  benchmark:check:
+    desc: Check that the benchmark tables, CSV exports and charts match the archives
+    cmds:
+      - uv run benchmarks/render.py --check

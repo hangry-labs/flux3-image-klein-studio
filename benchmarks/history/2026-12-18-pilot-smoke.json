@@ -1,0 +1,101 @@
+{
+  "run_id": "2026-12-18-pilot-smoke",
+  "date": "2026-12-18",
+  "suite": "smoke",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "reported_total_mib": 16303,
+    "compute_capability": "12.0",
+    "driver": "621.14",
+    "context": "shared Windows/WSL2 workstation"
+  },
+  "rows": [
+    {
+      "id": "gguf-qwen-windows-smoke-a47fabd2",
+      "backend": "gguf-qwen-windows",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.5457866999786347,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 12.975649200001499,
+          "rgb_sha256": "94007077fab3b6b6fd9716952a15aa9f0d4c442c10a2b81fdabc5d944bd07ba0"
+        }
+      ]
+    },
+    {
+      "id": "gguf-windows-smoke-7310d7ac",
+      "backend": "gguf-windows",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 1.0329387999954633,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 30.365589699998964,
+          "rgb_sha256": "c966a518c6d0ce0e9a810ebaa812a64e14b0cdf113126502f7e3aa9b47b5eff7"
+        }
+      ]
+    },
+    {
+      "id": "lite-smoke-1536x1536-4steps-vae512-714fb884",
+      "backend": "lite",
+      "resolution": "1536x1536",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "container loopback HTTP request through complete PNG response",
+      "network": "none",
+      "status": "passed",
+      "model_revision": "41345e3f5ea425ad377c495ab21bdb605e75a67b",
+      "kernel_revision": "d04512b422d7c9d029ae760449687fb09f33bf58",
+      "load_to_http_ready_seconds": 40.12534909998067,
+      "vae_tile_size": 512,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 23.384822908999922,
+          "rgb_sha256": "b6bf41813b49900c44e840052127dd39e3be7307dfb089b40de57798f04e66ee"
+        }
+      ]
+    },
+    {
+      "id": "nvfp4-smoke-025e13cc",
+      "backend": "nvfp4",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "failed",
+      "vae_tile_size": null,
+      "calls": [],
+      "failure": "Early smoke request failed before returning a PNG."
+    }
+  ]
+}

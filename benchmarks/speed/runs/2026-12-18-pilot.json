@@ -1,0 +1,715 @@
+{
+  "run_id": "2026-12-18-pilot",
+  "date": "2026-12-18",
+  "suite": "speed",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "reported_total_mib": 16303,
+    "compute_capability": "12.0",
+    "driver": "621.14",
+    "context": "shared Windows/WSL2 workstation"
+  },
+  "rows": [
+    {
+      "id": "gguf-qwen-windows-speed-1024x1024-4steps-0dae8e43",
+      "backend": "gguf-qwen-windows",
+      "resolution": "1024x1024",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.526100499992026,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 5.7673774999857415,
+          "rgb_sha256": "a48d0726658cd99a3ec132d3ed615d7604e8c462e821799f4e795a4385fc3217"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 2.6438262999872677,
+          "rgb_sha256": "530383330694334f9f5faa1ca334d5f6b70c41d28a2fe3685f0f5a0e84234796"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 2.7124387999938335,
+          "rgb_sha256": "894e3d6c67d3079348041b79999a64fe0379c7f017051e150a688b9c9f304a3f"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 2.6538753999921028,
+          "rgb_sha256": "d8eaf860111de066a90e5fa59be232ab7b868e6be8fd92293803872f88cd420b"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 2.6838956999999937,
+          "rgb_sha256": "e6fc42f49424882690572eb856efd54dc528f599e0ce711e7087453cd3eb4302"
+        },
+        {
+          "name": "measured-3",
+          "seed": 23002,
+          "http_seconds": 2.677386800001841,
+          "rgb_sha256": "5a2c4ff4c0d8e357391ea114dc31d2a8111363629f48c7511baddd6ab4696949"
+        },
+        {
+          "name": "measured-4",
+          "seed": 23003,
+          "http_seconds": 2.6703235000022687,
+          "rgb_sha256": "bd2bfad4b63f4b0a7ae74e2f7ede85865614830b8e172e52c1780dd4d73ab7e1"
+        },
+        {
+          "name": "measured-5",
+          "seed": 23004,
+          "http_seconds": 2.685164900001837,
+          "rgb_sha256": "6b61e26d5989d9bb401d2a333c55dcde81e77650cf40a539e8ef9d85522b10da"
+        }
+      ]
+    },
+    {
+      "id": "gguf-qwen-windows-speed-1536x1536-4steps-f2426d91",
+      "backend": "gguf-qwen-windows",
+      "resolution": "1536x1536",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.5337938999873586,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 9.716613199998392,
+          "rgb_sha256": "32eb9c0408c5f8b1a307c187719141cdcc6e267dfaebec5306444c9fb210b44a"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 6.711703500011936,
+          "rgb_sha256": "18f6aaec55bce7838ace244c54d60bb3fd8c5afeaeabf0689e2085d95c749338"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 6.782107800012454,
+          "rgb_sha256": "0108e176d23f64d7c29f58f49d59b72035399dd37a31b45168c73555cfc8dc49"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 6.725045300001511,
+          "rgb_sha256": "ebeec3b362e7271a6ab69b830bf90e4121e35e99dc7e90c92d840dd574527e5c"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 6.730319899972528,
+          "rgb_sha256": "5eca71fef606835884c427f783e99a6504e3fb710a4d7dcd78725484b567cd76"
+        },
+        {
+          "name": "measured-3",
+          "seed": 23002,
+          "http_seconds": 6.718154800008051,
+          "rgb_sha256": "23647a2a9fd72cb5dddd76fda833c9ecafaa6983c4e6fe9090897499cce2776d"
+        },
+        {
+          "name": "measured-4",
+          "seed": 23003,
+          "http_seconds": 6.6645579999894835,
+          "rgb_sha256": "12e0e5069b96cad6bfa49c657a0d3b584f6835b5a53f97ff09b65db6cce92e7e"
+        },
+        {
+          "name": "measured-5",
+          "seed": 23004,
+          "http_seconds": 6.7768554000067525,
+          "rgb_sha256": "f6152c12d53d3761741431e0b8fec053d4cae104fece18ff625eec02c9d43e9d"
+        }
+      ]
+    },
+    {
+      "id": "gguf-qwen-windows-speed-1536x1536-4steps-vae512-ed5a570b",
+      "backend": "gguf-qwen-windows",
+      "resolution": "1536x1536",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.532421300013084,
+      "vae_tile_size": 512,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 11.998185800010106,
+          "rgb_sha256": "7d9520c1233516f8d619a422942839d365f4d057b655cf35318e3fe16dc4ff30"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 8.178122299985262,
+          "rgb_sha256": "a80b65c5d8a7a84d08e1dd7bd1f14beda8a23f65f1c724bfffaa91fc4da99d96"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 8.196142499975394,
+          "rgb_sha256": "e58378768c80c8ea103ca864a6a74c57080032200410bda6f40be16005583962"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 8.377655300020706,
+          "rgb_sha256": "f16e49cd94569cc714de612dae031d52dc5aea938b99fcce54f752fa070fe62f"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 10.087267800001428,
+          "rgb_sha256": "740c09652332a19b2f8e4c028bf23c5136b4d348affdb73ffd91698557cff75b"
+        },
+        {
+          "name": "measured-3",
+          "seed": 23002,
+          "http_seconds": 8.847089899994899,
+          "rgb_sha256": "9f2b9a683b67eeedacdc386e924d8a4af5b0c9d527b6adb3f64cc54bfcac5c1f"
+        },
+        {
+          "name": "measured-4",
+          "seed": 23003,
+          "http_seconds": 8.516030900005717,
+          "rgb_sha256": "b73e076f92b156a9971540d21a3c0ba49a17d1fc315aaa689eb82fc34e759314"
+        },
+        {
+          "name": "measured-5",
+          "seed": 23004,
+          "http_seconds": 8.41336509998655,
+          "rgb_sha256": "4641cda1e218271b1edfe509f0df0389c5e64abe4106766158f8f4047b93ec62"
+        }
+      ]
+    },
+    {
+      "id": "gguf-qwen-windows-speed-3840x2160-4steps-vae512-d92b6e29",
+      "backend": "gguf-qwen-windows",
+      "resolution": "3840x2160",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, wide landscape composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.515255000005709,
+      "vae_tile_size": 512,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 47.42159049998736,
+          "rgb_sha256": "89d26b8d3f22d7a52ba0a0e5a3e7e6c713a0ea114c5c188a85b77b320e848360"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 43.69295769999735,
+          "rgb_sha256": "89f2f1b1e20c161e3493a6ec4c4a42a09f5c6a19f7298b980ee4c8ad85498528"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 43.685822499974165,
+          "rgb_sha256": "3fbbde1531f33a3e42c8855d828282e16bfcfb04886dacbb0612648a6b25965d"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 44.6010008000012,
+          "rgb_sha256": "e99d3869cf98d47d83caada0e7f5137dd30fcab80b51b2c1983ac622643f31ff"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 44.02503799999249,
+          "rgb_sha256": "d35db06ead2974f365f8d44c749acf6faca03a2922cc08fac6c7b21a10b356b9"
+        },
+        {
+          "name": "measured-3",
+          "seed": 23002,
+          "http_seconds": 43.78083540001535,
+          "rgb_sha256": "3b070ae3845c8111b39a223ca409fe274792db679a8ba869edaabec70350b4d0"
+        }
+      ]
+    },
+    {
+      "id": "gguf-qwen-windows-speed-f2962668",
+      "backend": "gguf-qwen-windows",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.5215955000021495,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 11.55521689998568,
+          "rgb_sha256": "94007077fab3b6b6fd9716952a15aa9f0d4c442c10a2b81fdabc5d944bd07ba0"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 8.695865699992282,
+          "rgb_sha256": "f04cda6b7c6498e42e8aa01ef26f667201c6695003ba0f39dfc80549aea2d1c7"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 8.461301600007573,
+          "rgb_sha256": "903ce4d3ff4f4f84e402147f9c415aa3006ac2c6a2c2cd77a254225725263352"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 8.487557699991157,
+          "rgb_sha256": "f91ef4a9eabb4e91733881dbc81a97aa3cc2005b877410c83dfe638ea898877d"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 8.42514880001545,
+          "rgb_sha256": "6e4bb98d4e1f5919a67276a0e0324aed63129f4da58ab6c940d9911aaac68583"
+        },
+        {
+          "name": "measured-3",
+          "seed": 23002,
+          "http_seconds": 8.470976499986136,
+          "rgb_sha256": "a3c62e91410115cfd44ae968e1c9367a82e559f1cc12b2e8ae9bb95f779c1c4d"
+        },
+        {
+          "name": "measured-4",
+          "seed": 23003,
+          "http_seconds": 8.517019499995513,
+          "rgb_sha256": "97401d3ea6dcd82cebf4467f19ce39173cec21a14c4346138d635a12b675cfb8"
+        },
+        {
+          "name": "measured-5",
+          "seed": 23004,
+          "http_seconds": 8.533162400010042,
+          "rgb_sha256": "a60f4d127c35dd2c56c4b46d1f5e839812378dad69d81c28e9e438a61d0ff53c"
+        }
+      ]
+    },
+    {
+      "id": "gguf-windows-speed-7615fbd6",
+      "backend": "gguf-windows",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.5138720000104513,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 12.232550999993691,
+          "rgb_sha256": "c966a518c6d0ce0e9a810ebaa812a64e14b0cdf113126502f7e3aa9b47b5eff7"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 10.647357600013493,
+          "rgb_sha256": "ee84d43908c6331c79812d5ff0a9acc701e01b9e35f3d58d9fd7d3e3e743c584"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 11.429225399973802,
+          "rgb_sha256": "8963d90ba85b100444ee9528303c06b32d0bddedb1985a71007038b88d5a5f86"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 11.754833299986785,
+          "rgb_sha256": "95c8e3fff4b9e61933f912bd39794782751c2772670d7021927e04055addf218"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 11.454152899998007,
+          "rgb_sha256": "ecd10521d646ed2df6eb409e38f8ae790de23c96f04e0a62fe3a4eb249055350"
+        },
+        {
+          "name": "measured-3",
+          "seed": 23002,
+          "http_seconds": 11.479683299985481,
+          "rgb_sha256": "df301e269bef0aed55f1a17a0ad1a9482cbf3fe16af0e8dbb57e61c8b24bd278"
+        },
+        {
+          "name": "measured-4",
+          "seed": 23003,
+          "http_seconds": 11.433886099985102,
+          "rgb_sha256": "057c1d1d1f1d128d3cb1054b1a6cea64750c31084bb962a0e2db81a63515bf08"
+        },
+        {
+          "name": "measured-5",
+          "seed": 23004,
+          "http_seconds": 9.968886299990118,
+          "rgb_sha256": "486554316134d2b0bea98e37b996f8e0443b134fc2f0075147f30e4fbdabb6dd"
+        }
+      ]
+    },
+    {
+      "id": "lite-speed-1536x1536-4steps-vae512-10ff3a8f",
+      "backend": "lite",
+      "resolution": "1536x1536",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "container loopback HTTP request through complete PNG response",
+      "network": "none",
+      "status": "passed",
+      "model_revision": "41345e3f5ea425ad377c495ab21bdb605e75a67b",
+      "kernel_revision": "d04512b422d7c9d029ae760449687fb09f33bf58",
+      "load_to_http_ready_seconds": 47.1251585999853,
+      "vae_tile_size": 512,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 22.980777393997414,
+          "rgb_sha256": "9e043cffcc883eaaeebbebd9c658142b6855dc05fe7da3ed081e16b77f4a390c"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 5.965912362997187,
+          "rgb_sha256": "c0c279bfd0021fc65e6777f61bb5f67a80eb259396f38c64669c1a0134c2dcc2"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 6.289963975999854,
+          "rgb_sha256": "eee373aff71798b91cd4002b30b992e49de32e285b4f923ce02ea5b401f5dcd0"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 6.669363055996655,
+          "rgb_sha256": "55cde7ee06e62d33bd2bed386ee67e0ed6be77e19e8df3674e6be03f3a50974a"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 6.194682805005868,
+          "rgb_sha256": "712e2e269c3a8bb3fafd02b57815f3aaa5dbb2813ebfa1723a720063f73ef032"
+        },
+        {
+          "name": "measured-3",
+          "seed": 23002,
+          "http_seconds": 6.138777681000647,
+          "rgb_sha256": "ded21aacdc24b9ec7b2552ece69976f59c5de2f617cae16d7a393a2f72e63cdd"
+        },
+        {
+          "name": "measured-4",
+          "seed": 23003,
+          "http_seconds": 6.130359442999179,
+          "rgb_sha256": "41ff729d47c22fe5469439bd74a116db30df8d65ea44f5d1283883dd272b7bb0"
+        },
+        {
+          "name": "measured-5",
+          "seed": 23004,
+          "http_seconds": 6.5585066429994185,
+          "rgb_sha256": "8da68fcf559e27fa2d8c96dfac636c47fa694a0c9c5989018c4bb1d10bb6055e"
+        }
+      ]
+    },
+    {
+      "id": "lite-speed-3840x2160-4steps-vae512-a5395181",
+      "backend": "lite",
+      "resolution": "3840x2160",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, wide landscape composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "container loopback HTTP request through complete PNG response",
+      "network": "none",
+      "status": "passed",
+      "model_revision": "41345e3f5ea425ad377c495ab21bdb605e75a67b",
+      "kernel_revision": "d04512b422d7c9d029ae760449687fb09f33bf58",
+      "load_to_http_ready_seconds": 42.14079780000611,
+      "vae_tile_size": 512,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 53.78051733299799,
+          "rgb_sha256": "264ca4dc0d03025445c075d56cedebd0fd67649aefd7c1e6bf1f767ac53e0c40"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 36.28028407099919,
+          "rgb_sha256": "7caeea8f5556322cbb7cb0ba599a0384acaf6bbc3a596236bb12f6f1f3e72f40"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 36.36598872399918,
+          "rgb_sha256": "6dacf0e99e74fb70b957335f25888228179e0b4b9a8be1939b7072f14af157d3"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 36.315410577000875,
+          "rgb_sha256": "9084dcf4e82c62428092b2e12b88fc20640138e6a9af33bc73b6e4db52b4df92"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 36.51025137199758,
+          "rgb_sha256": "b15cf45a2525649e7df55db5ccb2ae62d6002a7a41327e16ab7f264bc5ccb97c"
+        },
+        {
+          "name": "measured-3",
+          "seed": 23002,
+          "http_seconds": 35.904090424999595,
+          "rgb_sha256": "f02d8ff97e268febf059eb60d905d90935ea7d94929369dca361990d4ba56b75"
+        }
+      ]
+    },
+    {
+      "id": "lite-speed-e6c5bfea",
+      "backend": "lite",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "container loopback HTTP request through complete PNG response",
+      "network": "none",
+      "status": "passed",
+      "model_revision": "41345e3f5ea425ad377c495ab21bdb605e75a67b",
+      "kernel_revision": "d04512b422d7c9d029ae760449687fb09f33bf58",
+      "load_to_http_ready_seconds": 41.08484769999632,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 24.35303335500066,
+          "rgb_sha256": "f61651b1322b8e030a8e55447a7e292ff803d15b92a62183069faca94864b5b0"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 6.743537436996121,
+          "rgb_sha256": "4428bb0df0fd51140c5b4db143572702e218c4b445e01211f3649626b11f2a50"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 6.369425099997898,
+          "rgb_sha256": "9a24ba0099ed82929250073f8cea48e464d81b057853d56a0c5052aa5334eaad"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 7.040421903002425,
+          "rgb_sha256": "c3c15424c53682cf9bf0bf70bb71c85a0ba73e82d5d15bbfa5593970b326da91"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 6.76134121799987,
+          "rgb_sha256": "d32df5c000cbd5346ca481236c09f4af03c0ac1d69c498c6879f532bb8be91b6"
+        },
+        {
+          "name": "measured-3",
+          "seed": 23002,
+          "http_seconds": 6.383779140000115,
+          "rgb_sha256": "1d9e5e1f673ca3f0d3d8f4a44ad1165c4f0dd1eabe75c0ddaf5e6a02bf1d8f17"
+        },
+        {
+          "name": "measured-4",
+          "seed": 23003,
+          "http_seconds": 6.355663430003915,
+          "rgb_sha256": "f61a2bcc849a0c2e26c23ae806fe0caf1ecc1a2f693d9e99979b7ab7239bfec1"
+        },
+        {
+          "name": "measured-5",
+          "seed": 23004,
+          "http_seconds": 6.283752917996026,
+          "rgb_sha256": "5abaf20fc91afedfd6bf0ff12592b64c60e3bbacf11f10a3e83cb6331f387ada"
+        }
+      ]
+    },
+    {
+      "id": "nvfp4-nf4-offline-speed-1851e730",
+      "backend": "nvfp4-nf4-offline",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "container loopback HTTP request through complete PNG response",
+      "network": "none",
+      "status": "passed",
+      "load_to_http_ready_seconds": 95.87765639999998,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 20.761208195996005,
+          "rgb_sha256": "ff020db471459d3229976602a7745dbdf39fa8f96538e1b69bda2f382df2bba6"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 6.236689712997759,
+          "rgb_sha256": "2bd2f72275cc92560be6e7f52b8ac6b74dbc239b716d5fac9add4ea51c3b7bb4"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 6.241724936997343,
+          "rgb_sha256": "5bd820b355ff60cbb858967d2340bca972e81dc9111d046a4aa870256a3936c1"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 6.572482299998228,
+          "rgb_sha256": "9f2c14b84f550724bcfaab2dcfeff1090c2311d06e15bb0a645e58c18a678d1e"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 6.199073074996704,
+          "rgb_sha256": "9ad45962d0d53a18138611920fc0366fbbb93d609577df13f81ed430278312a6"
+        },
+        {
+          "name": "measured-3",
+          "seed": 23002,
+          "http_seconds": 6.1427651880003395,
+          "rgb_sha256": "5c18fd504d563e98c761b86d9bb909af6f08f0a83864400603f3bbeab738ce5a"
+        },
+        {
+          "name": "measured-4",
+          "seed": 23003,
+          "http_seconds": 6.136141315000714,
+          "rgb_sha256": "6af7599bf7de9d0b7e9e4e6a015a16022208014cebbe6b29d5bbb554470793fe"
+        },
+        {
+          "name": "measured-5",
+          "seed": 23004,
+          "http_seconds": 6.1808405030024005,
+          "rgb_sha256": "3cc4ec5f57eca7ebf80a240a2cab08e057aa891dcdc0df0b8ef55adfcf5bd8a4"
+        }
+      ]
+    },
+    {
+      "id": "nvfp4-nf4-speed-0d5d0ee0",
+      "backend": "nvfp4-nf4",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 98.73266670000157,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 21.458682399999816,
+          "rgb_sha256": "ff020db471459d3229976602a7745dbdf39fa8f96538e1b69bda2f382df2bba6"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 6.443742400006158,
+          "rgb_sha256": "2bd2f72275cc92560be6e7f52b8ac6b74dbc239b716d5fac9add4ea51c3b7bb4"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 6.528432899998734,
+          "rgb_sha256": "5bd820b355ff60cbb858967d2340bca972e81dc9111d046a4aa870256a3936c1"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 6.521796199987875,
+          "rgb_sha256": "9f2c14b84f550724bcfaab2dcfeff1090c2311d06e15bb0a645e58c18a678d1e"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 6.423667700000806,
+          "rgb_sha256": "9ad45962d0d53a18138611920fc0366fbbb93d609577df13f81ed430278312a6"
+        },
+        {
+          "name": "measured-3",
+          "seed": 23002,
+          "http_seconds": 6.4338570999971125,
+          "rgb_sha256": "5c18fd504d563e98c761b86d9bb909af6f08f0a83864400603f3bbeab738ce5a"
+        },
+        {
+          "name": "measured-4",
+          "seed": 23003,
+          "http_seconds": 6.781720099999802,
+          "rgb_sha256": "6af7599bf7de9d0b7e9e4e6a015a16022208014cebbe6b29d5bbb554470793fe"
+        },
+        {
+          "name": "measured-5",
+          "seed": 23004,
+          "http_seconds": 6.362730900000315,
+          "rgb_sha256": "3cc4ec5f57eca7ebf80a240a2cab08e057aa891dcdc0df0b8ef55adfcf5bd8a4"
+        }
+      ]
+    }
+  ]
+}

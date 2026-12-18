@@ -1,0 +1,14 @@
+Case,Profile,Resolution,Steps,VAE tile (px),Status,Baseline free (MiB),Load device peak (MiB),Min free (MiB),Additional peak (MiB),Generation device peak (MiB),Load allocated (MiB),Load reserved (MiB),Generation allocated (MiB),Generation reserved (MiB),Failure
+gguf-qwen-windows-memory-1024x1024-4steps-98ee1cba,GGUF · Qwen Q4_K_M,1024×1024,4,,passed,14551,1438,5273,9278,10723,,,,,
+gguf-qwen-windows-memory-1536x1536-4steps-845f5e29,GGUF · Qwen Q4_K_M,1536×1536,4,,passed,14561,1442,973,13588,15023,,,,,
+gguf-qwen-windows-memory-1536x1536-4steps-vae512-2c7b03d7,GGUF · Qwen Q4_K_M,1536×1536,4,512,passed,14770,1226,7151,7619,8844,,,,,
+lite-memory-1536x1536-4steps-vae512-0c492481,Lite NVFP4 · NF4,1536×1536,4,512,passed,14829,8681,5930,8899,10064,6750,6760,8130,8452,
+gguf-qwen-windows-memory-3840x2160-4steps-vae512-3ffaf3b2,GGUF · Qwen Q4_K_M,3840×2160,4,512,passed,14897,1099,2591,12306,13386,,,,,
+lite-memory-3840x2160-4steps-vae512-cec997fd,Lite NVFP4 · NF4,3840×2160,4,512,passed,14627,8238,1686,12941,14308,6750,6760,11453,12772,
+gguf-qwen-windows-memory-51d8f801,GGUF · Qwen Q4_K_M,1024×1024,16,,passed,14959,1038,5592,9367,10168,,,,,
+gguf-windows-memory-71e5aa92,GGUF · Unsloth encoder,1024×1024,16,,passed,13642,2354,4383,9259,9584,,,,,
+lite-memory-7442d603,Lite NVFP4 · NF4,1024×1024,16,,passed,14750,8150,3073,11677,12923,6750,6760,10637,11450,
+lite-memory-9b7f6404,Lite NVFP4 · NF4,1024×1024,16,,failed,14747,1263,14733,,,,,,,Launcher rejected an incorrect expected kernel wrapper checksum before load.
+nvfp4-memory-48060c76,Official NVFP4 · BF16,1024×1024,16,,failed,13505,15636,167,,,13818,13834,,,CUDA_ERROR_OUT_OF_MEMORY at cuMemSetAccess during VAE decode.
+nvfp4-memory-8ea14141,Official NVFP4 · BF16,1024×1024,16,,failed,13642,2624,13372,,,,,,,Worker exited during load.
+nvfp4-nf4-memory-55888019,Official NVFP4 · NF4,1024×1024,16,,passed,15116,9221,1399,13717,14497,8274,8328,12193,13198,

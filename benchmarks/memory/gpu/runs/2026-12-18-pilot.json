@@ -1,0 +1,1141 @@
+{
+  "run_id": "2026-12-18-pilot",
+  "date": "2026-12-18",
+  "suite": "memory",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "reported_total_mib": 16303,
+    "compute_capability": "12.0",
+    "driver": "621.14",
+    "context": "shared Windows/WSL2 workstation"
+  },
+  "rows": [
+    {
+      "id": "gguf-qwen-windows-memory-1024x1024-4steps-98ee1cba",
+      "backend": "gguf-qwen-windows",
+      "resolution": "1024x1024",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.5704048000043258,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 7.322388300002785,
+          "rgb_sha256": "a48d0726658cd99a3ec132d3ed615d7604e8c462e821799f4e795a4385fc3217"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 2.750644600018859,
+          "rgb_sha256": "530383330694334f9f5faa1ca334d5f6b70c41d28a2fe3685f0f5a0e84234796"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 2.746235800004797,
+          "rgb_sha256": "894e3d6c67d3079348041b79999a64fe0379c7f017051e150a688b9c9f304a3f"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 2.7651120999944396,
+          "rgb_sha256": "d8eaf860111de066a90e5fa59be232ab7b868e6be8fd92293803872f88cd420b"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 2.7108466000063345,
+          "rgb_sha256": "e6fc42f49424882690572eb856efd54dc528f599e0ce711e7087453cd3eb4302"
+        }
+      ],
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 7,
+          "peak_used_mib": 1445,
+          "min_free_mib": 14551,
+          "peak_utilization_percent": 6
+        },
+        "load": {
+          "samples": 5,
+          "peak_used_mib": 1438,
+          "min_free_mib": 14558,
+          "peak_utilization_percent": 6
+        },
+        "resident": {
+          "samples": 5,
+          "peak_used_mib": 1445,
+          "min_free_mib": 14551,
+          "peak_utilization_percent": 7
+        },
+        "first": {
+          "samples": 68,
+          "peak_used_mib": 10710,
+          "min_free_mib": 5286,
+          "peak_utilization_percent": 100
+        },
+        "warmup": {
+          "samples": 51,
+          "peak_used_mib": 10710,
+          "min_free_mib": 5286,
+          "peak_utilization_percent": 100
+        },
+        "generation": {
+          "samples": 51,
+          "peak_used_mib": 10723,
+          "min_free_mib": 5273,
+          "peak_utilization_percent": 100
+        }
+      }
+    },
+    {
+      "id": "gguf-qwen-windows-memory-1536x1536-4steps-845f5e29",
+      "backend": "gguf-qwen-windows",
+      "resolution": "1536x1536",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.53982810000889,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 10.119685600016965,
+          "rgb_sha256": "32eb9c0408c5f8b1a307c187719141cdcc6e267dfaebec5306444c9fb210b44a"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 6.967052300024079,
+          "rgb_sha256": "18f6aaec55bce7838ace244c54d60bb3fd8c5afeaeabf0689e2085d95c749338"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 6.944454300013604,
+          "rgb_sha256": "0108e176d23f64d7c29f58f49d59b72035399dd37a31b45168c73555cfc8dc49"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 6.9924860000028275,
+          "rgb_sha256": "ebeec3b362e7271a6ab69b830bf90e4121e35e99dc7e90c92d840dd574527e5c"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 6.681959399982588,
+          "rgb_sha256": "5eca71fef606835884c427f783e99a6504e3fb710a4d7dcd78725484b567cd76"
+        }
+      ],
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 7,
+          "peak_used_mib": 1435,
+          "min_free_mib": 14561,
+          "peak_utilization_percent": 3
+        },
+        "load": {
+          "samples": 5,
+          "peak_used_mib": 1442,
+          "min_free_mib": 14554,
+          "peak_utilization_percent": 2
+        },
+        "resident": {
+          "samples": 4,
+          "peak_used_mib": 1442,
+          "min_free_mib": 14554,
+          "peak_utilization_percent": 2
+        },
+        "first": {
+          "samples": 95,
+          "peak_used_mib": 14882,
+          "min_free_mib": 1114,
+          "peak_utilization_percent": 100
+        },
+        "warmup": {
+          "samples": 129,
+          "peak_used_mib": 14869,
+          "min_free_mib": 1127,
+          "peak_utilization_percent": 100
+        },
+        "generation": {
+          "samples": 128,
+          "peak_used_mib": 15023,
+          "min_free_mib": 973,
+          "peak_utilization_percent": 100
+        }
+      }
+    },
+    {
+      "id": "gguf-qwen-windows-memory-1536x1536-4steps-vae512-2c7b03d7",
+      "backend": "gguf-qwen-windows",
+      "resolution": "1536x1536",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.5400190000073053,
+      "vae_tile_size": 512,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 11.493751100002555,
+          "rgb_sha256": "7d9520c1233516f8d619a422942839d365f4d057b655cf35318e3fe16dc4ff30"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 8.371239500003867,
+          "rgb_sha256": "a80b65c5d8a7a84d08e1dd7bd1f14beda8a23f65f1c724bfffaa91fc4da99d96"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 8.31452879999415,
+          "rgb_sha256": "e58378768c80c8ea103ca864a6a74c57080032200410bda6f40be16005583962"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 8.212948800006416,
+          "rgb_sha256": "f16e49cd94569cc714de612dae031d52dc5aea938b99fcce54f752fa070fe62f"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 8.31616399998893,
+          "rgb_sha256": "740c09652332a19b2f8e4c028bf23c5136b4d348affdb73ffd91698557cff75b"
+        }
+      ],
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 7,
+          "peak_used_mib": 1226,
+          "min_free_mib": 14770,
+          "peak_utilization_percent": 1
+        },
+        "load": {
+          "samples": 5,
+          "peak_used_mib": 1226,
+          "min_free_mib": 14770,
+          "peak_utilization_percent": 1
+        },
+        "resident": {
+          "samples": 4,
+          "peak_used_mib": 1226,
+          "min_free_mib": 14770,
+          "peak_utilization_percent": 2
+        },
+        "first": {
+          "samples": 107,
+          "peak_used_mib": 8698,
+          "min_free_mib": 7298,
+          "peak_utilization_percent": 100
+        },
+        "warmup": {
+          "samples": 156,
+          "peak_used_mib": 8845,
+          "min_free_mib": 7151,
+          "peak_utilization_percent": 100
+        },
+        "generation": {
+          "samples": 154,
+          "peak_used_mib": 8844,
+          "min_free_mib": 7152,
+          "peak_utilization_percent": 100
+        }
+      }
+    },
+    {
+      "id": "gguf-qwen-windows-memory-3840x2160-4steps-vae512-3ffaf3b2",
+      "backend": "gguf-qwen-windows",
+      "resolution": "3840x2160",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, wide landscape composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.529078199993819,
+      "vae_tile_size": 512,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 47.75032089999877,
+          "rgb_sha256": "89d26b8d3f22d7a52ba0a0e5a3e7e6c713a0ea114c5c188a85b77b320e848360"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 44.11286839999957,
+          "rgb_sha256": "89f2f1b1e20c161e3493a6ec4c4a42a09f5c6a19f7298b980ee4c8ad85498528"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 43.91842299999553,
+          "rgb_sha256": "3fbbde1531f33a3e42c8855d828282e16bfcfb04886dacbb0612648a6b25965d"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 48.56451090000337,
+          "rgb_sha256": "e99d3869cf98d47d83caada0e7f5137dd30fcab80b51b2c1983ac622643f31ff"
+        }
+      ],
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 7,
+          "peak_used_mib": 1099,
+          "min_free_mib": 14897,
+          "peak_utilization_percent": 3
+        },
+        "load": {
+          "samples": 5,
+          "peak_used_mib": 1099,
+          "min_free_mib": 14897,
+          "peak_utilization_percent": 2
+        },
+        "resident": {
+          "samples": 4,
+          "peak_used_mib": 1099,
+          "min_free_mib": 14897,
+          "peak_utilization_percent": 2
+        },
+        "first": {
+          "samples": 442,
+          "peak_used_mib": 12886,
+          "min_free_mib": 3110,
+          "peak_utilization_percent": 100
+        },
+        "warmup": {
+          "samples": 816,
+          "peak_used_mib": 13405,
+          "min_free_mib": 2591,
+          "peak_utilization_percent": 100
+        },
+        "generation": {
+          "samples": 450,
+          "peak_used_mib": 13386,
+          "min_free_mib": 2610,
+          "peak_utilization_percent": 100
+        }
+      }
+    },
+    {
+      "id": "gguf-qwen-windows-memory-51d8f801",
+      "backend": "gguf-qwen-windows",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.5278234999859706,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 12.047426799981622,
+          "rgb_sha256": "94007077fab3b6b6fd9716952a15aa9f0d4c442c10a2b81fdabc5d944bd07ba0"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 8.61912710001343,
+          "rgb_sha256": "f04cda6b7c6498e42e8aa01ef26f667201c6695003ba0f39dfc80549aea2d1c7"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 8.742093400011072,
+          "rgb_sha256": "903ce4d3ff4f4f84e402147f9c415aa3006ac2c6a2c2cd77a254225725263352"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 8.70902379998006,
+          "rgb_sha256": "f91ef4a9eabb4e91733881dbc81a97aa3cc2005b877410c83dfe638ea898877d"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 8.470468800020171,
+          "rgb_sha256": "6e4bb98d4e1f5919a67276a0e0324aed63129f4da58ab6c940d9911aaac68583"
+        }
+      ],
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 6,
+          "peak_used_mib": 1037,
+          "min_free_mib": 14959,
+          "peak_utilization_percent": 7
+        },
+        "load": {
+          "samples": 5,
+          "peak_used_mib": 1038,
+          "min_free_mib": 14958,
+          "peak_utilization_percent": 5
+        },
+        "resident": {
+          "samples": 5,
+          "peak_used_mib": 1038,
+          "min_free_mib": 14958,
+          "peak_utilization_percent": 7
+        },
+        "first": {
+          "samples": 112,
+          "peak_used_mib": 10316,
+          "min_free_mib": 5680,
+          "peak_utilization_percent": 100
+        },
+        "warmup": {
+          "samples": 162,
+          "peak_used_mib": 10404,
+          "min_free_mib": 5592,
+          "peak_utilization_percent": 100
+        },
+        "generation": {
+          "samples": 159,
+          "peak_used_mib": 10168,
+          "min_free_mib": 5828,
+          "peak_utilization_percent": 100
+        }
+      }
+    },
+    {
+      "id": "gguf-windows-memory-71e5aa92",
+      "backend": "gguf-windows",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 0.5403092999767978,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 21.560089100006735,
+          "rgb_sha256": "c966a518c6d0ce0e9a810ebaa812a64e14b0cdf113126502f7e3aa9b47b5eff7"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 8.41306550000445,
+          "rgb_sha256": "ee84d43908c6331c79812d5ff0a9acc701e01b9e35f3d58d9fd7d3e3e743c584"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 10.819519399985438,
+          "rgb_sha256": "8963d90ba85b100444ee9528303c06b32d0bddedb1985a71007038b88d5a5f86"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 11.062120699993102,
+          "rgb_sha256": "95c8e3fff4b9e61933f912bd39794782751c2772670d7021927e04055addf218"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 10.727833700017072,
+          "rgb_sha256": "ecd10521d646ed2df6eb409e38f8ae790de23c96f04e0a62fe3a4eb249055350"
+        }
+      ],
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 6,
+          "peak_used_mib": 2354,
+          "min_free_mib": 13642
+        },
+        "load": {
+          "samples": 6,
+          "peak_used_mib": 2354,
+          "min_free_mib": 13642
+        },
+        "resident": {
+          "samples": 4,
+          "peak_used_mib": 2354,
+          "min_free_mib": 13642
+        },
+        "first": {
+          "samples": 200,
+          "peak_used_mib": 11613,
+          "min_free_mib": 4383
+        },
+        "warmup": {
+          "samples": 178,
+          "peak_used_mib": 9680,
+          "min_free_mib": 6316
+        },
+        "generation": {
+          "samples": 201,
+          "peak_used_mib": 9584,
+          "min_free_mib": 6412
+        }
+      }
+    },
+    {
+      "id": "lite-memory-1536x1536-4steps-vae512-0c492481",
+      "backend": "lite",
+      "resolution": "1536x1536",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "container loopback HTTP request through complete PNG response",
+      "network": "none",
+      "status": "passed",
+      "model_revision": "41345e3f5ea425ad377c495ab21bdb605e75a67b",
+      "kernel_revision": "d04512b422d7c9d029ae760449687fb09f33bf58",
+      "load_to_http_ready_seconds": 62.92291779999505,
+      "vae_tile_size": 512,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 24.37206340100238,
+          "rgb_sha256": "f3228d38b6de006fd4b492595b81700a6df7c9228846e06c54709846f74487a7"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 6.194531351997284,
+          "rgb_sha256": "bd288f7e08ad8bcdd2f4aa028baf315eb2803c6476f6c7ff063005c7640eddd3"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 6.194180744998448,
+          "rgb_sha256": "2584bce1f48c8ac35b20e814a640e1380a73554b2793ea57df37d961ca5e8318"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 6.123944546998246,
+          "rgb_sha256": "1a3cd1dae207852a80217be170da510c92783bf5f15bdf3690cd34f8a32bded3"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 6.167789986000571,
+          "rgb_sha256": "b7a18471563a51abccc304b7aa5e8f2bfd813543bcb171cf29e68c733b3cfd3e"
+        }
+      ],
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 6,
+          "peak_used_mib": 1167,
+          "min_free_mib": 14829,
+          "peak_utilization_percent": 2
+        },
+        "load": {
+          "samples": 583,
+          "peak_used_mib": 8681,
+          "min_free_mib": 7315,
+          "peak_utilization_percent": 66
+        },
+        "resident": {
+          "samples": 5,
+          "peak_used_mib": 8669,
+          "min_free_mib": 7327,
+          "peak_utilization_percent": 2
+        },
+        "first": {
+          "samples": 229,
+          "peak_used_mib": 10049,
+          "min_free_mib": 5947,
+          "peak_utilization_percent": 99
+        },
+        "warmup": {
+          "samples": 122,
+          "peak_used_mib": 10066,
+          "min_free_mib": 5930,
+          "peak_utilization_percent": 100
+        },
+        "generation": {
+          "samples": 121,
+          "peak_used_mib": 10064,
+          "min_free_mib": 5932,
+          "peak_utilization_percent": 99
+        }
+      },
+      "torch_memory_mib": {
+        "load": {
+          "stage": "model-loaded",
+          "allocated_mib": 6750,
+          "reserved_mib": 6760,
+          "peak_allocated_mib": 6750,
+          "peak_reserved_mib": 6760
+        },
+        "calls": {
+          "first": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 8450,
+            "peak_allocated_mib": 8130,
+            "peak_reserved_mib": 8450
+          },
+          "warmup-1": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 8452,
+            "peak_allocated_mib": 8130,
+            "peak_reserved_mib": 8452
+          },
+          "warmup-2": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 8452,
+            "peak_allocated_mib": 8130,
+            "peak_reserved_mib": 8452
+          },
+          "measured-1": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 8452,
+            "peak_allocated_mib": 8130,
+            "peak_reserved_mib": 8452
+          },
+          "measured-2": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 8452,
+            "peak_allocated_mib": 8130,
+            "peak_reserved_mib": 8452
+          }
+        }
+      }
+    },
+    {
+      "id": "lite-memory-3840x2160-4steps-vae512-cec997fd",
+      "backend": "lite",
+      "resolution": "3840x2160",
+      "steps": 4,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, wide landscape composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "container loopback HTTP request through complete PNG response",
+      "network": "none",
+      "status": "passed",
+      "model_revision": "41345e3f5ea425ad377c495ab21bdb605e75a67b",
+      "kernel_revision": "d04512b422d7c9d029ae760449687fb09f33bf58",
+      "load_to_http_ready_seconds": 42.33227630000329,
+      "vae_tile_size": 512,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 53.710085983999306,
+          "rgb_sha256": "178ba9b2ce6c575b5c67818e55bb0ec571884f07009bbc1e3d52d4e92f7798ae"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 35.91685101699841,
+          "rgb_sha256": "392cce3f1b05f28c7edd3c3083ac51b15e959fe65d718e2beb99aa455a4b4087"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 36.032778142005554,
+          "rgb_sha256": "3d40a06614d6ac7459e17ebadc5a9c659042dac7804c62c34bc85c4133a863b4"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 36.08553040499828,
+          "rgb_sha256": "9c16571306173fa312362df246be5ac6d87b55e37ab678249a6b0be378b25267"
+        }
+      ],
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 7,
+          "peak_used_mib": 1369,
+          "min_free_mib": 14627,
+          "peak_utilization_percent": 19
+        },
+        "load": {
+          "samples": 391,
+          "peak_used_mib": 8238,
+          "min_free_mib": 7758,
+          "peak_utilization_percent": 43
+        },
+        "resident": {
+          "samples": 5,
+          "peak_used_mib": 8238,
+          "min_free_mib": 7758,
+          "peak_utilization_percent": 11
+        },
+        "first": {
+          "samples": 502,
+          "peak_used_mib": 14309,
+          "min_free_mib": 1687,
+          "peak_utilization_percent": 100
+        },
+        "warmup": {
+          "samples": 675,
+          "peak_used_mib": 14310,
+          "min_free_mib": 1686,
+          "peak_utilization_percent": 100
+        },
+        "generation": {
+          "samples": 338,
+          "peak_used_mib": 14308,
+          "min_free_mib": 1688,
+          "peak_utilization_percent": 100
+        }
+      },
+      "torch_memory_mib": {
+        "load": {
+          "stage": "model-loaded",
+          "allocated_mib": 6750,
+          "reserved_mib": 6760,
+          "peak_allocated_mib": 6750,
+          "peak_reserved_mib": 6760
+        },
+        "calls": {
+          "first": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 12770,
+            "peak_allocated_mib": 11453,
+            "peak_reserved_mib": 12770
+          },
+          "warmup-1": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 12772,
+            "peak_allocated_mib": 11453,
+            "peak_reserved_mib": 12772
+          },
+          "warmup-2": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 12772,
+            "peak_allocated_mib": 11453,
+            "peak_reserved_mib": 12772
+          },
+          "measured-1": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 12772,
+            "peak_allocated_mib": 11453,
+            "peak_reserved_mib": 12772
+          }
+        }
+      }
+    },
+    {
+      "id": "lite-memory-7442d603",
+      "backend": "lite",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "container loopback HTTP request through complete PNG response",
+      "network": "none",
+      "status": "passed",
+      "model_revision": "41345e3f5ea425ad377c495ab21bdb605e75a67b",
+      "kernel_revision": "d04512b422d7c9d029ae760449687fb09f33bf58",
+      "load_to_http_ready_seconds": 42.156308200006606,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 23.884826127999986,
+          "rgb_sha256": "676135f25600f4c60da951f2455e84ec75f86a849356c07fdb0cae852f64632e"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 6.35509558099875,
+          "rgb_sha256": "0436eb05424a792c75b0cbd42ac97262a545c8dfe186959d93ceed80b5f10161"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 6.275951026000257,
+          "rgb_sha256": "92b2a2e32ff84b56533118a9889872e3346d4d787ec6d0620cce040326badc20"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 6.2887393459968735,
+          "rgb_sha256": "a128766fafe6a45822275d46f6744e04c19e05e41dbab57822feef01dd5464b5"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 6.313006523007061,
+          "rgb_sha256": "75d479d281a59356e1619ba364e76164b60a98f376fb52df1fb24f5bd9f9f826"
+        }
+      ],
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 7,
+          "peak_used_mib": 1246,
+          "min_free_mib": 14750,
+          "peak_utilization_percent": 9
+        },
+        "load": {
+          "samples": 390,
+          "peak_used_mib": 8150,
+          "min_free_mib": 7846,
+          "peak_utilization_percent": 15
+        },
+        "resident": {
+          "samples": 4,
+          "peak_used_mib": 8165,
+          "min_free_mib": 7831,
+          "peak_utilization_percent": 7
+        },
+        "first": {
+          "samples": 224,
+          "peak_used_mib": 12901,
+          "min_free_mib": 3095,
+          "peak_utilization_percent": 97
+        },
+        "warmup": {
+          "samples": 122,
+          "peak_used_mib": 12922,
+          "min_free_mib": 3074,
+          "peak_utilization_percent": 99
+        },
+        "generation": {
+          "samples": 122,
+          "peak_used_mib": 12923,
+          "min_free_mib": 3073,
+          "peak_utilization_percent": 100
+        }
+      },
+      "torch_memory_mib": {
+        "load": {
+          "stage": "model-loaded",
+          "allocated_mib": 6750,
+          "reserved_mib": 6760,
+          "peak_allocated_mib": 6750,
+          "peak_reserved_mib": 6760
+        },
+        "calls": {
+          "first": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 11450,
+            "peak_allocated_mib": 10637,
+            "peak_reserved_mib": 11450
+          },
+          "warmup-1": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 11450,
+            "peak_allocated_mib": 10637,
+            "peak_reserved_mib": 11450
+          },
+          "warmup-2": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 11450,
+            "peak_allocated_mib": 10637,
+            "peak_reserved_mib": 11450
+          },
+          "measured-1": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 11450,
+            "peak_allocated_mib": 10637,
+            "peak_reserved_mib": 11450
+          },
+          "measured-2": {
+            "stage": "generation-complete",
+            "allocated_mib": 6782,
+            "reserved_mib": 11450,
+            "peak_allocated_mib": 10637,
+            "peak_reserved_mib": 11450
+          }
+        }
+      }
+    },
+    {
+      "id": "lite-memory-9b7f6404",
+      "backend": "lite",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "container loopback HTTP request through complete PNG response",
+      "network": "none",
+      "status": "failed",
+      "model_revision": "41345e3f5ea425ad377c495ab21bdb605e75a67b",
+      "kernel_revision": "d04512b422d7c9d029ae760449687fb09f33bf58",
+      "vae_tile_size": null,
+      "calls": [],
+      "failure": "Launcher rejected an incorrect expected kernel wrapper checksum before load.",
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 7,
+          "peak_used_mib": 1249,
+          "min_free_mib": 14747,
+          "peak_utilization_percent": 14
+        },
+        "load": {
+          "samples": 34,
+          "peak_used_mib": 1263,
+          "min_free_mib": 14733,
+          "peak_utilization_percent": 14
+        }
+      }
+    },
+    {
+      "id": "nvfp4-memory-48060c76",
+      "backend": "nvfp4",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "failed",
+      "load_to_http_ready_seconds": 107.16202210000483,
+      "vae_tile_size": null,
+      "calls": [],
+      "failure": "CUDA_ERROR_OUT_OF_MEMORY at cuMemSetAccess during VAE decode.",
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 6,
+          "peak_used_mib": 2491,
+          "min_free_mib": 13505
+        },
+        "load": {
+          "samples": 993,
+          "peak_used_mib": 15636,
+          "min_free_mib": 360
+        },
+        "resident": {
+          "samples": 5,
+          "peak_used_mib": 15620,
+          "min_free_mib": 376
+        },
+        "first": {
+          "samples": 405,
+          "peak_used_mib": 15829,
+          "min_free_mib": 167
+        }
+      },
+      "torch_memory_mib": {
+        "load": {
+          "stage": "model-loaded",
+          "allocated_mib": 13818,
+          "reserved_mib": 13834,
+          "peak_allocated_mib": 13818,
+          "peak_reserved_mib": 13834
+        },
+        "calls": {}
+      }
+    },
+    {
+      "id": "nvfp4-memory-8ea14141",
+      "backend": "nvfp4",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "failed",
+      "vae_tile_size": null,
+      "calls": [],
+      "failure": "Worker exited during load.",
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 7,
+          "peak_used_mib": 2354,
+          "min_free_mib": 13642
+        },
+        "load": {
+          "samples": 117,
+          "peak_used_mib": 2624,
+          "min_free_mib": 13372
+        }
+      }
+    },
+    {
+      "id": "nvfp4-nf4-memory-55888019",
+      "backend": "nvfp4-nf4",
+      "resolution": "1024x1024",
+      "steps": 16,
+      "batch": 1,
+      "guidance": 1.0,
+      "primary_prompt": "A detailed product photograph of a deep cobalt ceramic mug with the clearly legible white lettering \"FLUX STUDIO\" on its front, on a scratched walnut workbench. A small red pencil lies diagonally to its left and a folded cream linen cloth rests to the right. Soft late-afternoon window light from the left makes a clean elongated shadow across the wood. Eye-level framing, realistic glazed texture, sharply focused mug and text, muted olive workshop wall in the background, no people, square composition.",
+      "control_prompt": "An overhead editorial photograph of a sliced blood orange, a glossy mint leaf and a small silver knife on matte pale blue paper. Hard morning sunlight enters from the upper right, with crisp shadows and fine translucent detail in the orange pulp. Sparse styling, one whole orange half and two thin slices, no lettering, square composition.",
+      "conditioning_cache": "disabled",
+      "timing_boundary": "localhost HTTP request through complete PNG response",
+      "status": "passed",
+      "load_to_http_ready_seconds": 99.58750940000755,
+      "vae_tile_size": null,
+      "calls": [
+        {
+          "name": "first",
+          "seed": 12345,
+          "http_seconds": 20.848816199984867,
+          "rgb_sha256": "ff020db471459d3229976602a7745dbdf39fa8f96538e1b69bda2f382df2bba6"
+        },
+        {
+          "name": "warmup-1",
+          "seed": 22000,
+          "http_seconds": 6.487808099976974,
+          "rgb_sha256": "2bd2f72275cc92560be6e7f52b8ac6b74dbc239b716d5fac9add4ea51c3b7bb4"
+        },
+        {
+          "name": "warmup-2",
+          "seed": 22001,
+          "http_seconds": 6.355660900007933,
+          "rgb_sha256": "5bd820b355ff60cbb858967d2340bca972e81dc9111d046a4aa870256a3936c1"
+        },
+        {
+          "name": "measured-1",
+          "seed": 23000,
+          "http_seconds": 6.193871199997375,
+          "rgb_sha256": "9f2c14b84f550724bcfaab2dcfeff1090c2311d06e15bb0a645e58c18a678d1e"
+        },
+        {
+          "name": "measured-2",
+          "seed": 23001,
+          "http_seconds": 6.390990899992175,
+          "rgb_sha256": "9ad45962d0d53a18138611920fc0366fbbb93d609577df13f81ed430278312a6"
+        }
+      ],
+      "device_memory_mib": {
+        "baseline": {
+          "samples": 7,
+          "peak_used_mib": 880,
+          "min_free_mib": 15116,
+          "peak_utilization_percent": 5
+        },
+        "load": {
+          "samples": 920,
+          "peak_used_mib": 9221,
+          "min_free_mib": 6775,
+          "peak_utilization_percent": 22
+        },
+        "resident": {
+          "samples": 5,
+          "peak_used_mib": 9221,
+          "min_free_mib": 6775,
+          "peak_utilization_percent": 1
+        },
+        "first": {
+          "samples": 193,
+          "peak_used_mib": 14256,
+          "min_free_mib": 1740,
+          "peak_utilization_percent": 99
+        },
+        "warmup": {
+          "samples": 120,
+          "peak_used_mib": 14597,
+          "min_free_mib": 1399,
+          "peak_utilization_percent": 100
+        },
+        "generation": {
+          "samples": 118,
+          "peak_used_mib": 14497,
+          "min_free_mib": 1499,
+          "peak_utilization_percent": 100
+        }
+      },
+      "torch_memory_mib": {
+        "load": {
+          "stage": "model-loaded",
+          "allocated_mib": 8274,
+          "reserved_mib": 8328,
+          "peak_allocated_mib": 8274,
+          "peak_reserved_mib": 8328
+        },
+        "calls": {
+          "first": {
+            "stage": "generation-complete",
+            "allocated_mib": 8338,
+            "reserved_mib": 13198,
+            "peak_allocated_mib": 12193,
+            "peak_reserved_mib": 13198
+          },
+          "warmup-1": {
+            "stage": "generation-complete",
+            "allocated_mib": 8338,
+            "reserved_mib": 13198,
+            "peak_allocated_mib": 12193,
+            "peak_reserved_mib": 13198
+          },
+          "warmup-2": {
+            "stage": "generation-complete",
+            "allocated_mib": 8338,
+            "reserved_mib": 13198,
+            "peak_allocated_mib": 12193,
+            "peak_reserved_mib": 13198
+          },
+          "measured-1": {
+            "stage": "generation-complete",
+            "allocated_mib": 8338,
+            "reserved_mib": 13198,
+            "peak_allocated_mib": 12193,
+            "peak_reserved_mib": 13198
+          },
+          "measured-2": {
+            "stage": "generation-complete",
+            "allocated_mib": 8338,
+            "reserved_mib": 13198,
+            "peak_allocated_mib": 12193,
+            "peak_reserved_mib": 13198
+          }
+        }
+      }
+    }
+  ]
+}
