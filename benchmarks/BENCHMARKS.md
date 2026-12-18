@@ -21,4 +21,4 @@ Shared RTX 5070 Ti, batch one. Memory and latency come from separate workers.
 | GGUF · Qwen Q4_K_M | 3840×2160 | 512 px | 12,306 | 44.03 |
 | Lite NVFP4 · NF4 | 3840×2160 | 512 px | 12,941 | 36.32 |
 
-**GGUF Q4 is the studio default** with VAE tiling off. Nunchaku Lite NVFP4 is the planned option for systems with more available VRAM. UHD with tiling passed the capacity run for both backends and showed visible quality loss in the reviewed examples. [Studio direction and methodology](README.md) · [Quality observations and smoke tests](history/README.md)
+**GGUF Q4 is the studio default** with VAE tiling off. Nunchaku Lite NVFP4 is available for systems with more available VRAM. UHD with tiling passed the capacity run for both backends and showed visible quality loss in the reviewed examples. [Studio direction and methodology](README.md) · [Quality observations and smoke tests](history/README.md)

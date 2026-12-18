@@ -6,9 +6,9 @@ The December 18, 2026 runtime pilot follows the FLUX.2 Klein Studio method of me
 
 **GGUF Q4 is the default.** The Unsloth UD-Q4_K_XL denoiser and official Qwen Q4_K_M text encoder completed the four-step 1024×1024 and 1536×1536 tests with untiled decoding. Those runs support the untiled default for the sizes tested. [Memory history](memory/gpu/BENCHMARKS.md) · [Speed history](speed/BENCHMARKS.md)
 
-**Nunchaku Lite NVFP4 is an optional backend for systems with more available VRAM.** It had lower warmed latency and higher sampled VRAM demand than GGUF in the matched tiled 1536×1536 and UHD profiles. The planned UI setting and invocation parameter will select GGUF or Nunchaku Lite NVFP4. [Speed history](speed/BENCHMARKS.md) · [Memory history](memory/gpu/BENCHMARKS.md)
+**Nunchaku Lite NVFP4 is an optional backend for systems with more available VRAM.** It had lower warmed latency and higher sampled VRAM demand than GGUF in the matched tiled 1536×1536 and UHD profiles. The studio UI and invocation parameters select GGUF or Nunchaku Lite NVFP4. [Speed history](speed/BENCHMARKS.md) · [Memory history](memory/gpu/BENCHMARKS.md)
 
-**VAE tiling stays off by default.** The planned modes are Off, Always on and Custom per resolution. Both tiled UHD examples showed a visible quality drop in review, including faulty mug lettering. Treat tiled UHD as a capacity result and avoid recommending tiling for large images on that evidence. The same-latent 1536×1536 comparison separately showed a color shift from tiled decoding. The UHD comparison used distinct generation runs and only tiled decoding. Photo-edit color preservation and untiled UHD remain unmeasured. [Quality observations](history/README.md)
+**VAE tiling stays off by default.** The available modes are Off, Always on and Custom per resolution. Both tiled UHD examples showed a visible quality drop in review, including faulty mug lettering. Treat tiled UHD as a capacity result and avoid recommending tiling for large images on that evidence. The same-latent 1536×1536 comparison separately showed a color shift from tiled decoding. The UHD comparison used distinct generation runs and only tiled decoding. Photo-edit color preservation and untiled UHD remain unmeasured. [Quality observations](history/README.md)
 
 ## Workload
 

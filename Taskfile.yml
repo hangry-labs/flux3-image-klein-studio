@@ -1,6 +1,100 @@
 version: '3'
 
+vars:
+  BACKEND: gguf
+  WIDTH: '1024'
+  HEIGHT: '1024'
+  STEPS: '4'
+  SEED: '12345'
+  VAE_TILING: ''
+
 tasks:
+  default:
+    cmds:
+      - task --list
+
+  ui:
+    desc: Start the local studio
+    cmds:
+      - docker compose up --build -d studio
+
+  ui:logs:
+    desc: Follow the studio logs
+    cmds:
+      - docker compose logs -f studio
+
+  api:check:
+    desc: Check the running studio's HTTP and MCP discovery
+    cmds:
+      - docker compose exec -T studio python tools/probe_agent_api.py --base-url http://localhost:7860
+
+  docker:build:
+    desc: Build the local studio image
+    cmds:
+      - docker compose build studio
+
+  docker:test-build:
+    desc: Run the CPU checks in the build environment
+    cmds:
+      - docker build --target checks .
+
+  docker:build:tiny:
+    desc: Build the on-demand model image
+    cmds:
+      - docker build --target tiny --tag flux3-image-klein-studio:dev .
+
+  docker:build:full:
+    desc: Build a local image with pre-fetched model assets
+    cmds:
+      - docker build --target baked --tag flux3-image-klein-studio:full-dev .
+
+  release:dry-run:
+    desc: Preview the source release and next snapshot
+    cmds:
+      - uv run --no-project --python 3.13 python tools/release.py --dry-run {{.CLI_ARGS}}
+
+  release:
+    desc: Promote the snapshot and push the source release tag
+    cmds:
+      - uv run --no-project --python 3.13 python tools/release.py {{.CLI_ARGS}}
+
+  docker:evidence:
+    desc: Export runtime notices, source metadata, and model pins
+    cmds:
+      - docker build --target evidence --output type=local,dest=ci-build/evidence .
+
+  model:download:
+    desc: Download the selected pinned backend to the studio cache
+    cmds:
+      - docker compose run --rm studio download --backend {{.BACKEND}}
+
+  doctor:
+    desc: Check availability of the selected runtime
+    cmds:
+      - docker compose run --rm studio doctor --backend {{.BACKEND}}
+
+  generate:
+    desc: Generate an image with the selected backend
+    cmds:
+      - docker compose run --rm studio generate --backend {{.BACKEND}} --width {{.WIDTH}} --height {{.HEIGHT}} --steps {{.STEPS}} --seed {{.SEED}} --output-dir /app/persistent/outputs {{.VAE_TILING}} {{.CLI_ARGS}}
+
+  test:ui:
+    desc: Run browser localization unit tests
+    cmds:
+      - node --test tests/ui/i18n.test.mjs
+
+  validate:
+    desc: Check source style, release metadata and benchmark artifacts
+    env:
+      PYTHONPATH: src
+    cmds:
+      - uv run --no-project --with ruff==0.16.10 ruff check src tests tools benchmarks/render.py
+      - uv run --no-project --with ruff==0.16.10 ruff format --check src tests tools
+      - uv run --no-project --python 3.13 python tools/check_release.py
+      - uv run --no-project --python 3.13 python -m unittest discover -s tests -p test_publication.py -v
+      - task: test:ui
+      - task: benchmark:check
+
   benchmark:report:
     desc: Regenerate benchmark tables, CSV exports and charts from the archived measurements
     cmds:

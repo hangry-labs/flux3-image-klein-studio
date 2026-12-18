@@ -1,0 +1,13 @@
+FLUX.3 Image Klein Studio
+Derived from FLUX.2 Klein Studio.
+Copyright 2026 Hangry Labs contributors.
+
+Application code is licensed under the Apache License, Version 2.0; see LICENSE.
+Model, dependency and adapted code retain their own terms and notices; see
+THIRD_PARTY.md and licenses/.
+
+Container publication, source/notice collection, cache-seeding helpers and shared
+UI localization phrases/patterns are adapted from Faster Qwen3 TTS Studio. Its MIT notice is retained in
+licenses/faster-qwen-MIT.txt.
+
+Product artwork and Hangry Labs marks are supplied brand assets.

@@ -242,8 +242,8 @@ def write_index(latest, check):
             tile = f'{case["vae_tile_size"]} px' if case['vae_tile_size'] else 'Off'
             demand = memory_stats(case)['Additional peak (MiB)']
             index.append(f'| {profile(case)} | {resolution(case)} | {tile} | {demand:,} | {median:.2f} |')
-    index.extend(('', '**GGUF Q4 is the studio default** with VAE tiling off. Nunchaku Lite NVFP4 is the planned '
-                  'option for systems with more available VRAM. UHD with tiling passed the capacity run for both '
+    index.extend(('', '**GGUF Q4 is the studio default** with VAE tiling off. Nunchaku Lite NVFP4 is available '
+                  'for systems with more available VRAM. UHD with tiling passed the capacity run for both '
                   'backends and showed visible quality loss in the reviewed examples. '
                   '[Studio direction and methodology](README.md) · [Quality observations and smoke tests](history/README.md)'))
     save(ROOT / 'BENCHMARKS.md', '\n'.join(index) + '\n', check)

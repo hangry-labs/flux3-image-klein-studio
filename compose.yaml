@@ -1,0 +1,24 @@
+services:
+  studio:
+    image: ${STUDIO_IMAGE:-flux3-image-klein-studio:dev}
+    build:
+      context: .
+      target: ${STUDIO_BUILD_TARGET:-tiny}
+    gpus: all
+    init: true
+    environment:
+      STUDIO_OFFLINE: ${STUDIO_OFFLINE:-}
+      STUDIO_QUEUE_LIMIT: ${STUDIO_QUEUE_LIMIT:-64}
+      STUDIO_QUEUE_TIMEOUT_SECONDS: ${STUDIO_QUEUE_TIMEOUT_SECONDS:-900}
+      STUDIO_API_KEY: ${STUDIO_API_KEY:-}
+      STUDIO_ALLOWED_HOSTS: "${STUDIO_ALLOWED_HOSTS:-localhost,127.0.0.1,[::1],testserver}"
+    volumes:
+      - data:/app/persistent
+      - ./outputs:/app/persistent/outputs
+    ports:
+      - "127.0.0.1:${STUDIO_PORT:-7861}:7860"
+    command: [serve, --host, 0.0.0.0, --output-dir, /app/persistent/outputs/studio]
+
+volumes:
+  data:
+    name: ${STUDIO_DATA_VOLUME:-flux3_image_klein_studio_data}

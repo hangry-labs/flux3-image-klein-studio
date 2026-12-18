@@ -1,0 +1,21 @@
+{
+  "run_id": "2026-12-18-pilot",
+  "model": "unsloth/flux-3-image-klein-GGUF",
+  "steps": 4,
+  "warmups": 2,
+  "measured_calls_per_resolution": 2,
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "driver": "621.14"
+  },
+  "measurement_context": "RTX 5070 Ti shared workstation, untiled GGUF with Qwen Q4_K_M.",
+  "results": {
+    "square_big": {
+      "width": 1024,
+      "height": 1024,
+      "status": "passed",
+      "sampled_device_headroom_mib": 5273,
+      "generation_device_peak_mib": 10723
+    }
+  }
+}

@@ -1,0 +1,53 @@
+# Reviewed descriptor from https://deb.debian.org/debian/pool/main/t/tzdata/tzdata_2026e-0+deb13u1.dsc
+# SHA256 d30d2263399c388a0903ee15114a80ee4583464faaa8fc08f753739ca5841cd6; retained verbatim in the source image.
+# This supplements the rolling index only for the pinned older base package.
+Package: tzdata
+Version: 2026e-0+deb13u1
+Directory: pool/main/t/tzdata
+Checksums-Sha1:
+ 119a62cdde6126115c42c733be1db12d0ee8d11e 481989 tzdata_2026e.orig.tar.gz
+ 77d5204f862de12e83acf3a891274f8ebfa185cf 833 tzdata_2026e.orig.tar.gz.asc
+ a2c0b1ac45b63360b576b49ec8313ad1d7161283 128776 tzdata_2026e-0+deb13u1.debian.tar.xz
+ 5ba8e7facbcf78ad0800c77b4231bd51dd033f66 2466 tzdata_2026e-0+deb13u1.dsc
+Checksums-Sha256:
+ b26882805f26aac59d5b222978e6580484b834ccdc98be89df2f05a6dc53a652 481989 tzdata_2026e.orig.tar.gz
+ 91b37052145786c4a238115bc69f5edb947d9cdd19164910c40c249be27a7eda 833 tzdata_2026e.orig.tar.gz.asc
+ 5d14cd956e43a40b887413c6fe2de79036179648ef7f35aa7498b3bb1008e4bb 128776 tzdata_2026e-0+deb13u1.debian.tar.xz
+ d30d2263399c388a0903ee15114a80ee4583464faaa8fc08f753739ca5841cd6 2466 tzdata_2026e-0+deb13u1.dsc
+
+# Recovered from verified bundled debian/apt/apt_3.0.3.dsc; descriptor SHA256 ccf1666e5b268d76bf62aafb22db089a2fdae9c17d1d1c446546b3621768add7
+Package: apt
+Version: 3.0.3
+Directory: pool/main/a/apt
+Checksums-Sha1:
+ 75cc2d8a7adec664f1b1058dcab263372da25df5 3091 apt_3.0.3.dsc
+ d5db7bec0f62e2ef71d140c17977e6153bb2d09b 2422096 apt_3.0.3.tar.xz
+Checksums-Sha256:
+ ccf1666e5b268d76bf62aafb22db089a2fdae9c17d1d1c446546b3621768add7 3091 apt_3.0.3.dsc
+ 5b5f6f6d26121742a83aa80d4ed0eb0c6ce9bea259518db412edefd95760e4ef 2422096 apt_3.0.3.tar.xz
+
+# Recovered from verified bundled debian/base-files/base-files_13.8+deb13u7.dsc; descriptor SHA256 6240b5a02fc32bd6d925bb7776e00c467e80d930f8cf3c4a20c299ce692dc7e4
+Package: base-files
+Version: 13.8+deb13u7
+Directory: pool/main/b/base-files
+Checksums-Sha1:
+ 09c6e9bef6e1c0234e4cd91d2a7ac5d52f6dc8b3 1247 base-files_13.8+deb13u7.dsc
+ 967e7c01534a5ffee64590239c8c22371619c1aa 83444 base-files_13.8+deb13u7.tar.xz
+Checksums-Sha256:
+ 6240b5a02fc32bd6d925bb7776e00c467e80d930f8cf3c4a20c299ce692dc7e4 1247 base-files_13.8+deb13u7.dsc
+ be32803b9408ac9aa46b96f68c83ee45e88d04d89854a87999986efc4cb34c69 83444 base-files_13.8+deb13u7.tar.xz
+
+# Recovered from verified bundled debian/openssl/openssl_3.5.7-1~deb13u3.dsc; descriptor SHA256 9cdb0d9daf0773ca5c0f3f5ea1fc59b1106a99e005a5c048948b826e8d3b47e1
+Package: openssl
+Version: 3.5.7-1~deb13u3
+Directory: pool/updates/main/o/openssl
+Checksums-Sha1:
+ db56cd5070f847d98b8fec3dde05ce8ee276ba64 2710 openssl_3.5.7-1~deb13u3.dsc
+ 53d331880fbde8e6fe25870d5325a61201f6264d 53153930 openssl_3.5.7.orig.tar.gz
+ 9408998095f984b36591732286ef1df1ba7ce492 833 openssl_3.5.7.orig.tar.gz.asc
+ 11a6b388b1ce45f8c60021ed66f8772f7c963c62 147344 openssl_3.5.7-1~deb13u3.debian.tar.xz
+Checksums-Sha256:
+ 9cdb0d9daf0773ca5c0f3f5ea1fc59b1106a99e005a5c048948b826e8d3b47e1 2710 openssl_3.5.7-1~deb13u3.dsc
+ a8c0d28a529ca480f9f36cf5792e2cd21984552a3c8e4aa11a24aa31aeac98e8 53153930 openssl_3.5.7.orig.tar.gz
+ d3d082bee3f658c31db53af625eceecf29d777c7010394bed5787ebcc98abdf2 833 openssl_3.5.7.orig.tar.gz.asc
+ 0a427fdc3e773f4119a7dd5b36d1f0903a163cf4ea15d812bb823b251ff1cbc5 147344 openssl_3.5.7-1~deb13u3.debian.tar.xz
