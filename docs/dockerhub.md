@@ -51,7 +51,7 @@ Use `http://localhost:7861/v1` for the Images API with model alias `flux3-image-
 | Tags | Contents |
 | --- | --- |
 | `latest`, `latest_tiny` | Two aliases for the same on-demand image built from `main` |
-| Versioned tags such as `v0.1.0`, `v0.1.0_tiny` | Matching aliases once the corresponding source release is published |
+| Versioned tags such as `v1.0.0`, `v1.0.0_tiny` | Matching aliases once the corresponding source release is published |
 
 **Publication status:** Availability requires a successful publishing workflow and a verified Docker Hub digest. See the tag list for currently published images.
 

@@ -12,7 +12,7 @@ Generate and edit images locally with Black Forest Labs’ FLUX.3 Image Klein mo
 
 Choose English, Norwegian Bokmål, Polish, Japanese, Simplified Chinese, or Spanish from the Studio header. You can also open a language URL such as `http://localhost:7861/pl`. Changing language keeps your current work. [Documentation index](docs/README.md)
 
-Development version **v0.1.0-snapshot**.
+Development version **v1.0.0-snapshot**.
 
 ## Run locally
 
@@ -78,12 +78,15 @@ The Apache-2.0 license covers the Studio application. Models, third-party softwa
 ## Version history
 
 <details>
-<summary><strong>v0.1.0-snapshot development notes</strong></summary>
+<summary><strong>v1.0.0-snapshot development notes</strong></summary>
 
-### v0.1.0-snapshot
+### v1.0.0-snapshot
 
-- Port the FLUX.2 Studio UI, assets, queue and build layout to FLUX.3.
-- Add GGUF and Nunchaku Lite NVFP4 backend selection and opt-in VAE tiling.
-- Use on-demand model downloads, ship a headless GGUF server and omit NVIDIA developer tools from the runtime image.
+- Generate and refine FLUX.3 images in the browser. Save images with reusable recipes and switch among six interface languages.
+- Use GGUF Q4 by default or choose Nunchaku Lite NVFP4 on compatible Blackwell GPUs. Turn on 1024-pixel VAE tiling for all jobs or selected resolutions when VRAM is tight.
+- Start at 16 steps for generation and editing. Try a prompt fills in a scene and an image size. Four steps remain available for quick previews in Studio and the CLI.
+- Connect applications and agents through the OpenAI-compatible Images API and MCP. Both share the Studio GPU queue.
+- Download model files on first use and keep them in the persistent volume when replacing the container.
+- Explore the public prompt gallery and the GPU memory, speed, and fixed-seed benchmark reports.
 
 </details>
