@@ -18,6 +18,7 @@ async def main():
     parser.add_argument("--base-url", default="http://localhost:7861")
     args = parser.parse_args()
     base = args.base_url.rstrip("/")
+    profile = {"backend": "gguf", "vae_tiling": False}
     key = os.getenv("STUDIO_API_KEY", "")
     headers = {"Authorization": f"Bearer {key}"} if key else {}
     timeout = float(os.getenv("STUDIO_QUEUE_TIMEOUT_SECONDS", "900")) + 340
@@ -33,13 +34,19 @@ async def main():
             result = await request(
                 "POST",
                 "/v1/images/generations",
-                json={"prompt": PROMPT, "size": "square_big", "seed": 12345, "n": n},
+                json={
+                    "prompt": PROMPT,
+                    "size": "square_big",
+                    "seed": 12345,
+                    "n": n,
+                    **profile,
+                },
             )
             metadata = [result["studio"]] if n == 1 else result["studio"]["images"]
             owned.extend(item["job_id"] for item in metadata)
             assert len(result["data"]) == n
             for data, recipe in zip(result["data"], metadata, strict=True):
-                verify(base64.b64decode(data["b64_json"]), recipe)
+                verify(base64.b64decode(data["b64_json"]), recipe, profile["backend"])
             results.extend(metadata)
             return metadata
 
@@ -57,6 +64,7 @@ async def main():
                         "resolution": "square_big",
                         "seed": 12345,
                         "n": n,
+                        **profile,
                     },
                 )
                 assert not result.is_error, result
@@ -69,7 +77,7 @@ async def main():
                 blocks = [item for item in result.content if item.type == "image"]
                 assert len(blocks) == n
                 for data, recipe in zip(blocks, metadata, strict=True):
-                    verify(base64.b64decode(data.data), recipe)
+                    verify(base64.b64decode(data.data), recipe, profile["backend"])
                 results.extend(metadata)
                 return metadata
 

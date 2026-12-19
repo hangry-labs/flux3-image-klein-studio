@@ -26,6 +26,8 @@ Uruchom to polecenie w katalogu głównym repozytorium, aby zbudować i uruchomi
 docker compose up --build -d studio
 ```
 
+Jeśli masz zainstalowany Task, możesz użyć polecenia `task ui`.
+
 Otwórz **http://localhost:7861/pl**.
 
 ## Generowanie i edycja

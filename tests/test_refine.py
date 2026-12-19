@@ -352,6 +352,40 @@ class RefineTests(unittest.TestCase):
                     self.assertNotIn("_reference_path", image.info["generation"])
         self.assertEqual(len(self.jobs.references.records), 1)
 
+    def test_multipart_and_mcp_edits_propagate_runtime_settings(self):
+        response = self.client.put(
+            "/api/settings", json={"backend": "nvfp4", "tiling_mode": "always"}
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        reference = self.upload()
+        http = self.client.post(
+            "/v1/images/edits",
+            data={
+                "prompt": "Change the light",
+                "size": "square_small",
+                "reference_id": reference["id"],
+                "backend": "gguf",
+                "vae_tiling": "false",
+            },
+            files={"n": (None, "2")},
+        )
+        self.assertEqual(http.status_code, 200, http.text)
+        for recipe in http.json()["studio"]["images"]:
+            self.assertEqual(recipe["backend"], "gguf")
+            self.assertIs(recipe["vae_tiling"], False)
+        mcp = self.rpc(
+            "refine_image",
+            {
+                "prompt": "Change the light",
+                "resolution": "square_small",
+                "reference_id": reference["id"],
+            },
+        )
+        self.assertFalse(mcp.get("isError", False), mcp)
+        self.assertEqual(mcp["structuredContent"]["backend"], "nvfp4")
+        self.assertIs(mcp["structuredContent"]["vae_tiling"], True)
+        self.assertEqual(set(self.jobs.references.records), {reference["id"]})
+
     def test_source_job_copy_survives_original_deletion_while_queued(self):
         source = self.client.post(
             "/v1/images/generations", json={"prompt": "source", "size": "square_small"}

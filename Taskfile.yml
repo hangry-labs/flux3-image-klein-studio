@@ -28,6 +28,26 @@ tasks:
     cmds:
       - docker compose exec -T studio python tools/probe_agent_api.py --base-url http://localhost:7860
 
+  api:smoke:
+    desc: Generate a 1024 image through each protocol and verify its recipe
+    cmds:
+      - docker compose exec -T studio python tools/probe_agent_api.py --base-url http://localhost:7860 --generate --backend {{.BACKEND}}
+
+  api:refine:
+    desc: Verify batched HTTP and MCP edits plus iterative reuse at 1024
+    cmds:
+      - docker compose exec -T studio python tools/probe_refine.py --base-url http://localhost:7860 --backend {{.BACKEND}}
+
+  api:queue:
+    desc: Verify concurrent HTTP and MCP calls and two-image batches with GGUF
+    cmds:
+      - docker compose exec -T studio python tools/probe_queue.py --base-url http://localhost:7860
+
+  api:resolutions:
+    desc: Verify generation at each enabled HTTP image size
+    cmds:
+      - docker compose exec -T studio python tools/probe_agent_api.py --base-url http://localhost:7860 --all-resolutions --backend {{.BACKEND}}
+
   docker:build:
     desc: Build the local studio image
     cmds:

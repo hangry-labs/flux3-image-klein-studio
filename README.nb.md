@@ -26,6 +26,8 @@ Kjør denne kommandoen fra roten av kildekoden for å bygge og starte Studio.
 docker compose up --build -d studio
 ```
 
+Hvis Task er installert, kan du bruke `task ui`.
+
 Åpne **http://localhost:7861/nb**.
 
 ## Generering og redigering

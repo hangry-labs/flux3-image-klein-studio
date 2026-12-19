@@ -2,6 +2,7 @@
 
 import asyncio
 import base64
+from copy import deepcopy
 from typing import Literal
 
 from fastapi import HTTPException, Request
@@ -21,20 +22,25 @@ from pydantic import (
 )
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from .adapters import EDIT_PROMPTS, Adapter, EditAdapter
 from .generation_service import MODEL_ALIAS, MAX_BATCH, generate_images
 from .presets import catalog, resolve_size
 from .schemas import Generation
-from .model_catalog import MODEL_ID, Backend
+from .model_catalog import BACKENDS, Backend, checkpoint
 from .transport import client_disconnected
 from .reference_api import prepare_references, read_input
-from .references import MAX_REQUEST_BYTES, ZoomRegion
+from .references import MAX_REQUEST_BYTES
+
+CHECKPOINT_BACKENDS = {checkpoint(backend)[0]: backend for backend in BACKENDS}
 
 
 class ImageRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
     prompt: str = Field(min_length=1, max_length=4000)
-    model: str = MODEL_ALIAS
+    model: str = Field(
+        default=MODEL_ALIAS,
+        description="Use the Studio model alias or a pinned checkpoint repository ID.",
+        json_schema_extra={"enum": [MODEL_ALIAS, *CHECKPOINT_BACKENDS]},
+    )
     size: str | None = Field(
         default=None,
         description="Named resolution; discover dimensions at /v1/images/resolutions.",
@@ -51,28 +57,44 @@ class ImageRequest(BaseModel):
     stream: Literal[False] = False
     seed: int | None = Field(default=None, ge=0, le=2**53 - 1)
     save_gallery: bool = False
-    backend: Backend | None = None
-    vae_tiling: bool | None = None
-    adapter: Adapter | None = Field(
+    backend: Backend | None = Field(
         default=None,
-        description="Curated style adapter; prompt is the description and fixed trigger text is added automatically.",
+        description="GGUF Q4 or Nunchaku Lite NVFP4. Omit to use the checkpoint named in model or the saved Studio backend.",
+    )
+    vae_tiling: bool | None = Field(
+        default=None,
+        description="Override VAE tiling for this request. Omit to use the saved policy for the requested resolution.",
+    )
+    adapter: None = Field(
+        default=None,
+        deprecated=True,
+        description="Legacy field. This FLUX.3 build supports the base model.",
     )
 
     @field_validator("prompt")
     @classmethod
     def nonblank(cls, value):
-        return value.strip()
+        return Generation.nonblank(value)
 
     @model_validator(mode="after")
-    def required_description(self):
-        if self.adapter not in EDIT_PROMPTS:
-            Generation.nonblank(self.prompt)
+    def select_checkpoint_backend(self):
+        if backend := CHECKPOINT_BACKENDS.get(self.model):
+            if self.backend is not None and self.backend != backend:
+                raise ValueError(f"Checkpoint {self.model} requires backend {backend}")
+            self.backend = backend
         return self
+
+    @field_validator("adapter", mode="before")
+    @classmethod
+    def reject_adapter(cls, value):
+        if value is not None:
+            raise ValueError("FLUX.3 adapters are not available in this build")
+        return value
 
     @field_validator("model")
     @classmethod
     def known_model(cls, value):
-        if value not in (MODEL_ALIAS, MODEL_ID):
+        if value != MODEL_ALIAS and value not in CHECKPOINT_BACKENDS:
             raise ValueError(f"Use model {MODEL_ALIAS}")
         return value
 
@@ -90,27 +112,21 @@ class ImageURL(BaseModel):
 
 
 class EditRequest(ImageRequest):
-    zoom_region: ZoomRegion | None = Field(
+    zoom_region: None = Field(
         default=None,
-        description="For zoom only: rectangle x/y/width/height as source-image fractions from 0 to 1; the server draws the red outline.",
+        deprecated=True,
+        description="Legacy field for the FLUX.2 zoom adapter.",
     )
     prompt: str = Field(
-        default="",
+        min_length=1,
         max_length=4000,
-        description="Required instruction for base editing; optional extra details with outpaint or zoom. The selected adapter's fixed instruction is added automatically.",
+        description="Describe what to change in the reference picture.",
     )
-    adapter: EditAdapter | None = None
     image: str | None = Field(default=None, max_length=MAX_REQUEST_BYTES)
     images: list[ImageURL] | None = Field(default=None, min_length=1, max_length=4)
     reference_ids: list[str] | None = Field(default=None, min_length=1, max_length=4)
     reference_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
     source_job_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
-
-    @model_validator(mode="after")
-    def zoom_mode(self):
-        if self.zoom_region is not None and self.adapter != "zoom":
-            raise ValueError("zoom_region requires the zoom editing adapter")
-        return self
 
 
 async def image_response(images, output_format):
@@ -148,9 +164,10 @@ def error_response(status, message, param=None, headers=None):
 
 def attach_image_api(app, jobs):
     original_openapi = app.openapi
+    edit_properties = EditRequest.model_json_schema()["properties"]
 
     def openapi():
-        schema = original_openapi()
+        schema = deepcopy(original_openapi())
         with jobs.lock:
             choices = jobs.resolutions.catalog()
             default = jobs.resolutions.default()
@@ -198,7 +215,7 @@ def attach_image_api(app, jobs):
 
     @app.get("/v1/models/{identifier:path}")
     def model(identifier: str):
-        if identifier not in (MODEL_ALIAS, MODEL_ID):
+        if identifier != MODEL_ALIAS and identifier not in CHECKPOINT_BACKENDS:
             raise HTTPException(404, "Model not found")
         return model_entry()
 
@@ -248,7 +265,6 @@ def attach_image_api(app, jobs):
             count=options.n,
             backend=options.backend,
             vae_tiling=options.vae_tiling,
-            **({"adapter": options.adapter} if options.adapter else {}),
         )
         return await image_response(images, options.output_format)
 
@@ -264,9 +280,12 @@ def attach_image_api(app, jobs):
                     "multipart/form-data": {
                         "schema": {
                             "type": "object",
+                            "required": ["prompt"],
                             "anyOf": [
                                 {"required": ["image"]},
                                 {"required": ["image[]"]},
+                                {"required": ["reference_id"]},
+                                {"required": ["source_job_id"]},
                             ],
                             "properties": {
                                 "image": {"type": "string", "format": "binary"},
@@ -276,16 +295,17 @@ def attach_image_api(app, jobs):
                                     "maxItems": 4,
                                     "items": {"type": "string", "format": "binary"},
                                 },
-                                **ImageRequest.model_json_schema()["properties"],
-                                "prompt": EditRequest.model_json_schema()["properties"][
-                                    "prompt"
-                                ],
-                                "adapter": EditRequest.model_json_schema()[
-                                    "properties"
-                                ]["adapter"],
-                                "zoom_region": EditRequest.model_json_schema(
-                                    ref_template="#/components/schemas/{model}"
-                                )["properties"]["zoom_region"],
+                                **{
+                                    name: field
+                                    for name, field in edit_properties.items()
+                                    if name
+                                    not in {
+                                        "image",
+                                        "images",
+                                        "reference_ids",
+                                        "zoom_region",
+                                    }
+                                },
                             },
                         }
                     },
@@ -299,9 +319,8 @@ def attach_image_api(app, jobs):
             options = EditRequest.model_validate(values)
         except ValidationError as exc:
             error = exc.errors()[0]
-            raise HTTPException(
-                400, f"Invalid {'.'.join(map(str, error['loc']))}: {error['msg']}"
-            ) from exc
+            param = ".".join(map(str, error["loc"])) or None
+            return error_response(400, error["msg"], param)
         if options.image is not None and options.images is not None:
             raise HTTPException(400, "Send one reference image")
         image_data = upload if upload is not None else options.image
@@ -314,16 +333,9 @@ def attach_image_api(app, jobs):
         identifiers, owned = await prepare_references(
             jobs,
             reference_ids=options.reference_ids,
-            adapter=options.adapter,
             reference_id=options.reference_id,
             source_job_id=options.source_job_id,
             image_data=image_data,
-            **({"preserve_green": True} if options.adapter == "outpaint" else {}),
-            **(
-                {"zoom_region": options.zoom_region}
-                if options.zoom_region is not None
-                else {}
-            ),
         )
         try:
             images = await generate_images(
@@ -344,7 +356,6 @@ def attach_image_api(app, jobs):
                     if len(identifiers) == 1
                     else {"reference_ids": identifiers}
                 ),
-                **({"adapter": options.adapter} if options.adapter else {}),
             )
             return await image_response(images, options.output_format)
         finally:

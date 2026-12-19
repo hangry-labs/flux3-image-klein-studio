@@ -26,6 +26,8 @@ Ejecuta este comando en la raíz del repositorio para compilar e iniciar Studio.
 docker compose up --build -d studio
 ```
 
+Si tienes Task instalado, puedes usar `task ui`.
+
 Abre **http://localhost:7861/es**.
 
 ## Generación y edición

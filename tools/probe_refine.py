@@ -20,8 +20,10 @@ INSTRUCTION = (
 async def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://localhost:7861")
+    parser.add_argument("--backend", choices=("gguf", "nvfp4"), default="gguf")
     args = parser.parse_args()
     base = args.base_url.rstrip("/")
+    profile = {"backend": args.backend, "vae_tiling": False}
     key = os.getenv("STUDIO_API_KEY", "")
     headers = {"Authorization": f"Bearer {key}"} if key else {}
     owned = []
@@ -36,7 +38,7 @@ async def main():
             metadata = result["studio"].get("images", [result["studio"]])
             owned.extend(item["job_id"] for item in metadata)
             for image, recipe in zip(result["data"], metadata, strict=True):
-                verify(base64.b64decode(image["b64_json"]), recipe)
+                verify(base64.b64decode(image["b64_json"]), recipe, args.backend)
             return metadata
 
         try:
@@ -47,7 +49,7 @@ async def main():
                     "prompt": PROMPT,
                     "size": "square_big",
                     "seed": 12345,
-                    "backend": "gguf",
+                    **profile,
                 },
             )
             source = collect(original)[0]
@@ -57,7 +59,8 @@ async def main():
                 "/v1/images/edits",
                 data={
                     "prompt": INSTRUCTION,
-                    "backend": "gguf",
+                    "backend": args.backend,
+                    "vae_tiling": "false",
                     "size": "square_big",
                     "seed": "12345",
                     "n": "2",
@@ -77,7 +80,7 @@ async def main():
                     "refine_image",
                     {
                         "prompt": INSTRUCTION,
-                        "backend": "gguf",
+                        **profile,
                         "resolution": "square_big",
                         "seed": 12345,
                         "n": 2,
@@ -92,10 +95,13 @@ async def main():
                     right,
                     strict=True,
                 ):
-                    verify(base64.b64decode(image.data), recipe)
-                assert [item["pixel_sha256"] for item in left] == [
-                    item["pixel_sha256"] for item in right
-                ]
+                    verify(base64.b64decode(image.data), recipe, args.backend)
+                for group in (left, right):
+                    assert [item["seed"] for item in group] == [12345, 12346]
+                if args.backend == "gguf":
+                    assert [item["pixel_sha256"] for item in left] == [
+                        item["pixel_sha256"] for item in right
+                    ]
             for item in left + right:
                 assert item["reference"]["pixel_sha256"] == source["pixel_sha256"]
             again = await request(
@@ -103,7 +109,7 @@ async def main():
                 "/v1/images/edits",
                 json={
                     "prompt": "Keep the robot and greenhouse, but change the orchids to blue.",
-                    "backend": "gguf",
+                    **profile,
                     "source_job_id": left[0]["job_id"],
                     "size": "square_big",
                     "seed": 12345,

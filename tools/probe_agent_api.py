@@ -17,7 +17,9 @@ from PIL import Image
 PROMPT = "A glass robot tending orchids in a sunlit greenhouse, cinematic lighting, highly detailed"
 
 
-def verify(data, metadata):
+def verify(data, metadata, backend):
+    assert metadata["backend"] == backend
+    assert metadata["vae_tiling"] is False
     with Image.open(BytesIO(data)) as image:
         assert image.size == (metadata["width"], metadata["height"])
         assert (
@@ -28,7 +30,15 @@ def verify(data, metadata):
         json.dumps(
             {
                 key: metadata[key]
-                for key in ("resolution", "width", "height", "seed", "pixel_sha256")
+                for key in (
+                    "backend",
+                    "vae_tiling",
+                    "resolution",
+                    "width",
+                    "height",
+                    "seed",
+                    "pixel_sha256",
+                )
             }
         ),
         flush=True,
@@ -38,6 +48,7 @@ def verify(data, metadata):
 async def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://localhost:7861")
+    parser.add_argument("--backend", choices=("gguf", "nvfp4"), default="gguf")
     parser.add_argument(
         "--generate",
         action="store_true",
@@ -50,6 +61,7 @@ async def main():
     )
     args = parser.parse_args()
     base = args.base_url.rstrip("/")
+    profile = {"backend": args.backend, "vae_tiling": False}
     key = os.getenv("STUDIO_API_KEY", "")
     headers = {"Authorization": f"Bearer {key}"} if key else {}
     async with httpx2.AsyncClient(headers=headers, timeout=330) as http:
@@ -98,14 +110,18 @@ async def main():
                     "/v1/images/generations",
                     json={
                         "model": "flux3-image-klein",
-                        "backend": "gguf",
+                        **profile,
                         "prompt": PROMPT,
                         "size": "square_big",
                         "seed": 12345,
                     },
                 )
                 metadata = result["studio"]
-                verify(base64.b64decode(result["data"][0]["b64_json"]), metadata)
+                verify(
+                    base64.b64decode(result["data"][0]["b64_json"]),
+                    metadata,
+                    args.backend,
+                )
                 reference = metadata["pixel_sha256"]
             finally:
                 if metadata:
@@ -118,16 +134,18 @@ async def main():
                         "prompt": PROMPT,
                         "resolution": "square_big",
                         "seed": 12345,
-                        "backend": "gguf",
+                        **profile,
                     },
                 )
                 assert not result.is_error, result
                 metadata = result.structured_content
                 image = next(c for c in result.content if c.type == "image")
-                verify(base64.b64decode(image.data), metadata)
-                assert metadata["pixel_sha256"] == reference, (
-                    "HTTP/MCP fixed-seed pixels differ"
-                )
+                verify(base64.b64decode(image.data), metadata, args.backend)
+                assert metadata["seed"] == 12345
+                if args.backend == "gguf":
+                    assert metadata["pixel_sha256"] == reference, (
+                        "HTTP/MCP fixed-seed pixels differ"
+                    )
             finally:
                 if metadata:
                     await request("DELETE", "/api/jobs/" + metadata["job_id"])
@@ -142,12 +160,14 @@ async def main():
                                 "prompt": PROMPT,
                                 "size": preset["id"],
                                 "seed": 12345,
+                                **profile,
                             },
                         )
                         metadata = result["studio"]
                         verify(
                             base64.b64decode(result["data"][0]["b64_json"]),
                             metadata,
+                            args.backend,
                         )
                     finally:
                         if metadata:

@@ -10,7 +10,7 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver import Context
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, ImageContent, TextContent, ToolAnnotations
-from pydantic import Field
+from pydantic import Field, StrictBool
 
 from .generation_service import (
     MODEL_ALIAS,
@@ -21,14 +21,13 @@ from .presets import Resolution
 from .transport import client_disconnected
 from . import __version__
 from .reference_api import prepare_references
-from .references import MAX_REQUEST_BYTES, ZoomRegion
-from .adapters import Adapter, EditAdapter
-from .model_catalog import Backend
+from .references import MAX_REQUEST_BYTES
+from .model_catalog import BACKENDS, Backend
 
 SKILL_URI = "flux3-image-klein-studio://skills/image-generation"
 SKILL_PATH = "/skills/image-generation/SKILL.md"
 SKILL_FILE = Path(__file__).with_name("skills") / "image-generation" / "SKILL.md"
-SKILL_VERSION = "7"
+SKILL_VERSION = "8"
 
 
 class ResolutionServer(MCPServer):
@@ -65,6 +64,7 @@ def create_mcp_server(jobs):
         instructions=(
             "Read the image-generation skill once, then choose an enabled resolution. "
             "Use generate_image for a new scene or refine_image with local reference images. "
+            "Both image tools use the saved Studio backend and tiling policy unless you override them. "
             "The browser, HTTP and MCP share one GPU queue. Returned recipes identify the backend, seed and settings."
         ),
     )
@@ -96,9 +96,11 @@ def create_mcp_server(jobs):
                 "skill": image_generation_skill(),
                 "default_resolution": jobs.resolutions.default(),
                 "resolutions": jobs.resolutions.catalog(),
+                "backends": BACKENDS,
+                "default_backend": jobs.settings.backend,
                 "adapters": [],
                 "edit_adapters": [],
-                "next_step": "The guide is loaded. Choose generate_image for a new image or refine_image with one to four references. Use the current enabled sizes and available adapter choices. Do not retrieve skill again for each call.",
+                "next_step": "Choose generate_image for a new image or refine_image with one to four references. Use an enabled size and the saved backend or an explicit override.",
             }
 
     @server.tool(annotations=read, structured_output=True)
@@ -121,6 +123,10 @@ def create_mcp_server(jobs):
                 "queue": jobs.queue_status(),
                 "default_resolution": jobs.resolutions.default(),
                 "model_residency": jobs.model.snapshot(),
+                "backends": BACKENDS,
+                "default_backend": jobs.settings.backend,
+                "tiling_mode": jobs.settings.tiling_mode,
+                "tiled_resolutions": jobs.settings.tiled_resolutions,
             }
 
     @server.tool(
@@ -152,14 +158,25 @@ def create_mcp_server(jobs):
         ] = None,
         output_format: Literal["png", "webp", "jpeg"] = "png",
         adapter: Annotated[
-            Adapter | None,
+            None,
             Field(
-                description="Select pixel-art for green-screen sprites, koni-anime for anime illustrations, or nasa-concept for retro-futuristic space concept art. Supply only the description; trigger words and any fixed suffix are added automatically. Omit for the base model."
+                description="Legacy field. Omit for FLUX.3.",
+                json_schema_extra={"deprecated": True},
             ),
         ] = None,
         save_gallery: bool = False,
-        backend: Backend | None = None,
-        vae_tiling: bool | None = None,
+        backend: Annotated[
+            Backend | None,
+            Field(
+                description="GGUF Q4 or Nunchaku Lite NVFP4. Defaults to the saved Studio backend."
+            ),
+        ] = None,
+        vae_tiling: Annotated[
+            StrictBool | None,
+            Field(
+                description="Override VAE tiling. Omit to use the saved policy for this resolution."
+            ),
+        ] = None,
         n: Annotated[
             int,
             Field(
@@ -169,7 +186,7 @@ def create_mcp_server(jobs):
             ),
         ] = 1,
     ) -> CallToolResult:
-        """Generate one image at a named size. Return image content and its exact recipe.
+        """Generate images at a named size. Return image content and recipes.
 
         Choose an enabled resolution from list_resolutions, or omit it to use
         the current server default. Disabled presets are rejected before generation.
@@ -187,7 +204,6 @@ def create_mcp_server(jobs):
                 count=n,
                 backend=backend,
                 vae_tiling=vae_tiling,
-                **({"adapter": adapter} if adapter else {}),
                 disconnected=lambda: client_disconnected(
                     context.request_context.request
                 ),
@@ -221,21 +237,24 @@ def create_mcp_server(jobs):
         prompt: Annotated[
             str,
             Field(
+                min_length=1,
                 max_length=4000,
-                description="Base editing: required change instruction. With outpaint or zoom: optional extra fill/focus details; omit for the adapter's default instruction. The fixed instruction is added automatically.",
+                description="Describe what to change in the reference picture.",
             ),
-        ] = "",
+        ],
         resolution: Resolution | None = None,
         adapter: Annotated[
-            EditAdapter | None,
+            None,
             Field(
-                description="Optional editing adapter: outpaint fills pure #00FF00 regions; zoom generates a close-up of a red rectangle. Use zoom_region to draw that rectangle on an unmarked source automatically. Fixed instructions are added by the server."
+                description="Legacy field. Omit for FLUX.3.",
+                json_schema_extra={"deprecated": True},
             ),
         ] = None,
         zoom_region: Annotated[
-            ZoomRegion | None,
+            None,
             Field(
-                description="For zoom only: x/y/width/height fractions (0 to 1) within the source image. The server adds a red outlined rectangle. Reuse a result's job_id as source_job_id with a fresh rectangle to zoom again."
+                description="Legacy field for the FLUX.2 zoom adapter.",
+                json_schema_extra={"deprecated": True},
             ),
         ] = None,
         image_base64: Annotated[
@@ -272,8 +291,18 @@ def create_mcp_server(jobs):
         seed: Annotated[int | None, Field(ge=0, le=2**53 - 1)] = None,
         output_format: Literal["png", "webp", "jpeg"] = "png",
         save_gallery: bool = False,
-        backend: Backend | None = None,
-        vae_tiling: bool | None = None,
+        backend: Annotated[
+            Backend | None,
+            Field(
+                description="GGUF Q4 or Nunchaku Lite NVFP4. Defaults to the saved Studio backend."
+            ),
+        ] = None,
+        vae_tiling: Annotated[
+            StrictBool | None,
+            Field(
+                description="Override VAE tiling. Omit to use the saved policy for this resolution."
+            ),
+        ] = None,
         n: Annotated[int, Field(ge=1, le=MAX_BATCH)] = 1,
     ) -> CallToolResult:
         """Refine with one to four ordered references. Choose exactly one source family.
@@ -283,25 +312,18 @@ def create_mcp_server(jobs):
         """
         identifiers, owned = [], []
         try:
-            if adapter is None and not prompt.strip():
+            if not prompt.strip():
                 raise HTTPException(
                     400, "Describe what to change in the reference picture"
-                )
-            if zoom_region is not None and adapter != "zoom":
-                raise HTTPException(
-                    400, "zoom_region requires the zoom editing adapter"
                 )
             if images_base64 is not None and image_base64 is not None:
                 raise HTTPException(400, "Choose one image source family")
             identifiers, owned = await prepare_references(
                 jobs,
                 reference_ids=reference_ids,
-                adapter=adapter,
                 reference_id=reference_id,
                 source_job_id=source_job_id,
                 image_data=images_base64 if images_base64 is not None else image_base64,
-                **({"preserve_green": True} if adapter == "outpaint" else {}),
-                **({"zoom_region": zoom_region} if zoom_region is not None else {}),
             )
             images = await run_generation(
                 jobs,
@@ -318,7 +340,6 @@ def create_mcp_server(jobs):
                     if len(identifiers) == 1
                     else {"reference_ids": identifiers}
                 ),
-                **({"adapter": adapter} if adapter else {}),
                 disconnected=lambda: client_disconnected(
                     context.request_context.request
                 ),

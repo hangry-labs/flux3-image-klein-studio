@@ -142,9 +142,7 @@ async def prepare_reference(
     return result["id"], True
 
 
-async def prepare_references(
-    jobs, *, reference_ids=None, image_data=None, adapter=None, **single
-):
+async def prepare_references(jobs, *, reference_ids=None, image_data=None, **single):
     """Prepare an ordered group atomically; return all owned handles for cleanup."""
     plural = reference_ids is not None or isinstance(image_data, list)
     if not plural:
@@ -159,10 +157,6 @@ async def prepare_references(
     values = reference_ids if reference_ids is not None else image_data
     if not 1 <= len(values) <= 4:
         raise HTTPException(400, "Supply one to four references")
-    if adapter and len(values) > 1:
-        raise HTTPException(
-            400, "Multiple references currently support base-model Refine only"
-        )
     identifiers, owned = [], []
     try:
         for value in values:

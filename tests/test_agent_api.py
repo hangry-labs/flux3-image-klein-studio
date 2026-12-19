@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 from PIL import Image, PngImagePlugin
 
 from flux3_image_klein_studio.generation_service import generate_image
+from flux3_image_klein_studio.model_catalog import LITE_ID, MODEL_ID, checkpoint
 from flux3_image_klein_studio.presets import Resolution, SIZES, catalog
 from flux3_image_klein_studio.server import Generation, create_app
 from flux3_image_klein_studio.transport import DisconnectMonitor, client_disconnected
@@ -110,6 +111,12 @@ class AgentAPITests(unittest.TestCase):
             )
             self.assertNotIn("width", schema["properties"])
             self.assertNotIn("context", schema["properties"])
+            for name in ("generate_image", "refine_image"):
+                fields = tools[name]["inputSchema"]["properties"]
+                self.assertEqual(fields["adapter"]["type"], "null")
+                self.assertIn("backend", fields)
+                self.assertIn("vae_tiling", fields)
+            self.assertIn("prompt", tools["refine_image"]["inputSchema"]["required"])
             self.assertFalse(tools["generate_image"]["annotations"]["readOnlyHint"])
             self.assertEqual(
                 self.rpc("tools/call", {"name": "list_resolutions"}).json()["result"][
@@ -163,6 +170,80 @@ class AgentAPITests(unittest.TestCase):
         self.assertEqual(len(self.client.get("/api/jobs").json()), 1)
         self.assertEqual(len({r["seed"] for r in self.requests}), 3)
 
+    def test_http_and_mcp_apply_saved_runtime_and_per_call_overrides(self):
+        settings = {
+            "backend": "nvfp4",
+            "tiling_mode": "custom",
+            "tiled_resolutions": ["512x512"],
+        }
+        self.assertEqual(
+            self.client.put("/api/settings", json=settings).status_code, 200
+        )
+        for tool in ("skill", "get_status"):
+            with self.subTest(tool=tool):
+                result = self.rpc("tools/call", {"name": tool}).json()["result"]
+                self.assertEqual(
+                    result["structuredContent"]["default_backend"], "nvfp4"
+                )
+                self.assertEqual(
+                    result["structuredContent"]["backends"], ["gguf", "nvfp4"]
+                )
+
+        for fields, backend, tiling in (
+            ({}, "nvfp4", True),
+            ({"backend": "gguf", "vae_tiling": False}, "gguf", False),
+        ):
+            http = self.client.post(
+                "/v1/images/generations",
+                json={"prompt": "test", "size": "square_small", **fields},
+            )
+            self.assertEqual(http.status_code, 200, http.text)
+            mcp = self.rpc(
+                "tools/call",
+                {
+                    "name": "generate_image",
+                    "arguments": {
+                        "prompt": "test",
+                        "resolution": "square_small",
+                        **fields,
+                    },
+                },
+            ).json()["result"]
+            self.assertFalse(mcp.get("isError"), mcp)
+            for recipe in (http.json()["studio"], mcp["structuredContent"]):
+                self.assertEqual(recipe["backend"], backend)
+                self.assertIs(recipe["vae_tiling"], tiling)
+                self.assertEqual(
+                    (recipe["checkpoint"], recipe["model_revision"]),
+                    checkpoint(backend),
+                )
+        self.assertEqual(self.client.get("/api/settings").json()["backend"], "nvfp4")
+
+    def test_pinned_checkpoint_ids_select_the_correct_runtime(self):
+        for model, backend, saved in (
+            (MODEL_ID, "gguf", "nvfp4"),
+            (LITE_ID, "nvfp4", "gguf"),
+        ):
+            with self.subTest(model=model):
+                settings = self.client.put("/api/settings", json={"backend": saved})
+                self.assertEqual(settings.status_code, 200, settings.text)
+                self.assertEqual(
+                    self.client.get(f"/v1/models/{model}").status_code, 200
+                )
+                response = self.client.post(
+                    "/v1/images/generations",
+                    json={"model": model, "prompt": "test", "size": "square_small"},
+                )
+                self.assertEqual(response.status_code, 200, response.text)
+                self.assertEqual(response.json()["studio"]["backend"], backend)
+        conflict = self.client.post(
+            "/v1/images/generations",
+            json={"model": MODEL_ID, "backend": "nvfp4", "prompt": "test"},
+        )
+        self.assertEqual(conflict.status_code, 400)
+        self.assertIn("requires backend gguf", conflict.json()["error"]["message"])
+        self.assertEqual(len(self.requests), 2)
+
     def test_unsupported_requests_are_explicit_openai_errors_before_inference(self):
         for bad in (
             {"size": "999x999"},
@@ -176,6 +257,9 @@ class AgentAPITests(unittest.TestCase):
             {"response_format": "url"},
             {"seed": -1},
             {"save_gallery": "false"},
+            {"backend": "cuda"},
+            {"vae_tiling": "false"},
+            {"adapter": "pixel-art"},
             {"stream": True},
         ):
             with self.subTest(bad=bad):

@@ -26,6 +26,8 @@ docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus al
 docker compose up --build -d studio
 ```
 
+如果已安装 Task，也可以运行 `task ui`。
+
 打开 **http://localhost:7861/zh**。
 
 ## 生成和编辑
