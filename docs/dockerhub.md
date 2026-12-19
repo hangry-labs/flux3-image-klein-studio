@@ -53,6 +53,6 @@ Use `http://localhost:7861/v1` for the Images API with model alias `flux3-image-
 | `latest`, `latest_tiny` | Two aliases for the same on-demand image built from `main` |
 | Versioned tags such as `v1.0.0`, `v1.0.0_tiny` | Matching aliases once the corresponding source release is published |
 
-**Publication status:** Availability requires a successful publishing workflow and a verified Docker Hub digest. See the tag list for currently published images.
+**Publication status:** source release `v1.0.0` prepares the versioned on-demand image tags. Availability requires a successful publishing workflow and a verified Docker Hub digest.
 
 Generate locally after downloading the assets. Apache-2.0 covers the Studio code. Models and other components retain their own terms. [Source repository](https://github.com/hangry-labs/flux3-image-klein-studio) · [Release workflow](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/docs/RELEASING.md) · [Third-party notices](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/THIRD_PARTY.md) · [Model terms](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/licenses/models/README.md)

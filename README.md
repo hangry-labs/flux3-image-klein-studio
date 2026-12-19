@@ -12,7 +12,7 @@ Generate and edit images locally with Black Forest Labs’ FLUX.3 Image Klein mo
 
 Choose English, Norwegian Bokmål, Polish, Japanese, Simplified Chinese, or Spanish from the Studio header. You can also open a language URL such as `http://localhost:7861/pl`. Changing language keeps your current work. [Documentation index](docs/README.md)
 
-Development version **v1.0.0-snapshot**.
+Source release **v1.0.0**.
 
 ## Run locally
 
@@ -78,9 +78,11 @@ The Apache-2.0 license covers the Studio application. Models, third-party softwa
 ## Version history
 
 <details>
-<summary><strong>v1.0.0-snapshot development notes</strong></summary>
+<summary><strong>v1.0.0 release notes</strong></summary>
 
-### v1.0.0-snapshot
+### v1.0.0
+
+Source release `v1.0.0`. The source tag triggers container publication. Verify the Docker Hub index and add its digest-pinned deployment references before announcing availability.
 
 - Generate and refine FLUX.3 images in the browser. Save images with reusable recipes and switch among six interface languages.
 - Use GGUF Q4 by default or choose Nunchaku Lite NVFP4 on compatible Blackwell GPUs. Turn on 1024-pixel VAE tiling for all jobs or selected resolutions when VRAM is tight.
