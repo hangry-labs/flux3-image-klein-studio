@@ -1,30 +1,79 @@
 # Hangry Labs Image Studio
 
-![Hangry Labs Image Studio](assets/ui/header.webp)
+<p align="center"><strong>English</strong> · <a href="README.nb.md">Norsk bokmål</a> · <a href="README.pl.md">Polski</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a></p>
 
-Hangry Labs Image Studio runs Black Forest Labs' FLUX.3 Image Klein model locally. It uses **GGUF Q4** by default and offers **Nunchaku Lite NVFP4** for systems with more available VRAM. [Model terms](licenses/models/README.md)
+<p align="center"><img src="assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
 
-See the [benchmark results](benchmarks/BENCHMARKS.md), [measurement guide](benchmarks/README.md), and the [VRAM](benchmarks/memory.svg), [speed](benchmarks/speed.svg) and [fixed-seed](benchmarks/fixed-seed.svg) charts.
+Generate and edit images locally with Black Forest Labs’ FLUX.3 Image Klein model. The browser Studio offers reference-based edits, a gallery with reusable recipes, and GPU controls. Apps and agents can connect through the OpenAI-compatible Images API or MCP.
 
-## Run the development studio
+**GGUF Q4** is the default for its lower VRAM use. **Nunchaku Lite NVFP4** is an option on compatible Blackwell GPUs with more headroom. Start at 1024×1024 and four steps. [Backend profiles and measured results](benchmarks/BENCHMARKS.md)
 
-On a Docker host with NVIDIA GPU access, build and start the studio with `task ui`. Open `http://127.0.0.1:7861`. The compose service uses a separate port and FLUX.3 volume so it can run alongside FLUX.2. It saves outputs in `outputs/`.
-
-Choose **GGUF Q4** or **Nunchaku Lite NVFP4** in **System**. VAE tiling defaults to **Off**. When enabled, it targets 1024×1024 pixel tiles. **Always on** enables it for each request, and **Per resolution** enables it for the exact sizes you list. Queued jobs retain the settings they were submitted with.
-
-The first use of a backend downloads its pinned model files to the persistent Docker volume. Review the model terms before starting a generation or running the optional prefetch command below.
-
-```shell
-task model:download BACKEND=gguf
-task generate BACKEND=gguf WIDTH=1024 HEIGHT=1024 STEPS=4
-task generate BACKEND=nvfp4 WIDTH=1024 HEIGHT=1024 STEPS=4
-```
-
-On Windows, the GGUF backend can also use a local CUDA `sd-server.exe`. Set `STUDIO_SD_SERVER` to its absolute path and run `python -m flux3_image_klein_studio serve --port 7861` with `src` on `PYTHONPATH` and the UI dependencies installed. [Runtime setup and parameters](docs/studio.md)
-
-## Version history
+Choose English, Norwegian Bokmål, Polish, Japanese, Simplified Chinese, or Spanish from the Studio header. You can also open a language URL such as `http://localhost:7861/pl`. Changing language keeps your current work. [Documentation index](docs/README.md)
 
 Development version **v0.1.0-snapshot**.
+
+## Run locally
+
+The container targets Linux x86-64 with NVIDIA GPU access. Both backends were tested on an RTX 5070 Ti with 16 GiB VRAM. On Windows, use Docker Desktop with WSL 2 GPU support. On Linux, configure the NVIDIA Container Toolkit. [Docker Desktop GPU setup](https://docs.docker.com/desktop/features/gpu/) · [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+
+### Use the Docker Hub image
+
+Once `latest` is listed on Docker Hub, run the command below and open **http://localhost:7861**. The selected backend downloads pinned model files to the persistent volume on first use. Review the model terms before starting a generation. [Docker Hub tags](https://hub.docker.com/r/hangrylabs/flux3-image-klein-studio/tags) · [Model terms](licenses/models/README.md)
+
+```shell
+docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:latest
+```
+
+`latest` and `latest_tiny` are aliases for the same on-demand image. Reuse the named volume when replacing the container to keep model caches, settings, and results saved to Gallery. [Container guide](docs/dockerhub.md)
+
+### Build from source
+
+From the repository root, start the browser Studio and open **http://localhost:7861**.
+
+```shell
+docker compose up --build -d studio
+```
+
+The Compose service binds to loopback and uses the same named data volume. Compose additionally maps the local `outputs/` directory for results. Use `STUDIO_PORT` to select a different host port or `STUDIO_DATA_VOLUME` to select another data volume. [Studio guide](docs/studio.md)
+
+## Generate and refine
+
+- **Generate** from a description. Start at 1024×1024 with four steps, then choose a larger canvas based on available VRAM.
+- **Refine** an uploaded image or send a generated result to Refine. For example, ask to change a blue mug to red while keeping the desk and lighting. Compare the result with its reference and select **Use this result** to continue editing.
+- **Save to Gallery** when you want to keep an image and its recipe. Download PNG, lossless WebP, or JPEG, or reuse a saved recipe.
+- **System** selects the backend, controls how long weights stay loaded, and shows GPU use. VAE tiling is off by default. Enable **Always on** or **Per resolution** to lower VAE memory use. When enabled, the runtime targets 1024×1024 tiles. Tiling can shift colors, so keep it off for edits where color matters. [Tiling results](benchmarks/history/README.md#tile-size-sweep-on-the-15361536-mug)
+
+## Apps and agents
+
+Use `http://localhost:7861/v1` for the Images API with model alias `flux3-image-klein`, or `http://localhost:7861/mcp/` for MCP Streamable HTTP. The browser, HTTP, and MCP share a GPU queue. API callers can choose an enabled image size and override the saved backend and tiling settings. [HTTP and MCP guide](docs/agent-api.md)
+
+## Runtime commands
+
+Check the runtime, optionally download the selected model ahead of time, or generate from the command line with Docker Compose.
+
+```shell
+docker compose run --rm studio doctor --backend gguf
+docker compose run --rm studio download --backend gguf
+docker compose run --rm studio generate --backend gguf --width 1024 --height 1024 --steps 4 --output-dir /app/persistent/outputs --prompt "A blue ceramic mug on a walnut desk"
+```
+
+With [Task](https://taskfile.dev/) installed, `task ui` starts the Studio. `task model:download BACKEND=gguf` and `task generate BACKEND=gguf` use the same Compose service. Use `BACKEND=nvfp4` to select Lite. Once the cache is populated, set `STUDIO_OFFLINE=1` for offline use. [CLI options and native Windows GGUF setup](docs/studio.md#cli-and-local-model-files)
+
+## Benchmarks
+
+Memory, speed, and fixed-seed checks have separate reports. Compare the backends, resolutions, and measured VRAM peaks before choosing settings. The reports distinguish warmed inference from first use and cover the quality trade-offs observed with tiling. [Methodology](benchmarks/README.md) · [Results](benchmarks/BENCHMARKS.md)
+
+![Measured GPU memory use by backend and output size](benchmarks/memory.svg)
+
+[Generation speed chart](benchmarks/speed.svg) · [Fixed-seed chart](benchmarks/fixed-seed.svg)
+
+## Development and attribution
+
+`task validate` checks source, release metadata, localization, and benchmark artifacts. `task docker:test-build` runs the CPU tests in the container build. [Validation](docs/validation.md) · [Build and release workflow](docs/RELEASING.md)
+
+The Apache-2.0 license covers the Studio application. Models, third-party software, and branded artwork have their own terms. [Application license](LICENSE) · [Notices](NOTICE) · [Third-party inventory](THIRD_PARTY.md) · [Model terms](licenses/models/README.md) · [Artwork](assets/README.md)
+
+## Version history
 
 <details>
 <summary><strong>v0.1.0-snapshot development notes</strong></summary>

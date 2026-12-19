@@ -1,9 +1,55 @@
 # Hangry Labs Image Studio
 
-Interfaz de desarrollo para generar imágenes localmente con FLUX.3 Image Klein.
+<p align="center"><a href="README.md">English</a> · <a href="README.nb.md">Norsk bokmål</a> · <a href="README.pl.md">Polski</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <strong>Español</strong></p>
+
+<p align="center"><img src="assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
+
+Genera y edita imágenes localmente con FLUX.3 Image Klein. Usa Studio en el navegador, la API de imágenes compatible con OpenAI o MCP.
+
+## Inicio rápido
+
+Necesitas Docker con acceso a una GPU NVIDIA. Ambos motores se probaron en una RTX 5070 Ti con 16 GiB de VRAM. GGUF Q4 es el predeterminado. Nunchaku Lite NVFP4 requiere un entorno Blackwell compatible.
+
+Cuando la etiqueta `latest` esté disponible en Docker Hub, inicia Studio con este comando. [Etiquetas de Docker Hub](https://hub.docker.com/r/hangrylabs/flux3-image-klein-studio/tags)
 
 ```shell
-task ui
+docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:latest
 ```
 
-[README](README.md) · [Benchmarks](benchmarks/BENCHMARKS.md)
+Abre **http://localhost:7861/es**. Consulta las condiciones del modelo antes de generar por primera vez. El primer uso de cada motor descarga al volumen persistente la versión fijada de sus archivos. `latest` y `latest_tiny` apuntan a la misma imagen del contenedor. [Condiciones del modelo](licenses/models/README.md)
+
+### Compilar desde el código fuente
+
+Ejecuta este comando en la raíz del repositorio para compilar e iniciar Studio.
+
+```shell
+docker compose up --build -d studio
+```
+
+Abre **http://localhost:7861/es**.
+
+## Generación y edición
+
+Empieza con 1024×1024 y cuatro pasos. Describe el sujeto, el entorno y la iluminación.
+
+Sube una imagen de referencia o envía un resultado a edición. Describe el cambio, compara el resultado con la referencia y úsalo como punto de partida para otra edición.
+
+Activa el guardado en la galería antes de generar para conservar la imagen y sus parámetros. Las vistas previas sin guardar son temporales. Puedes descargar PNG, WebP sin pérdida o JPEG.
+
+Elige el motor y el tiempo de inactividad del modelo en Sistema. La división en mosaicos de la VAE está desactivada de forma predeterminada. Puedes activarla para todos los trabajos o para resoluciones concretas. Reduce el uso de VRAM y puede cambiar los colores.
+
+## Archivos y memoria
+
+Al sustituir el contenedor, conserva el volumen `flux3_image_klein_studio_data` montado en `/app/persistent`. Conserva los archivos de los modelos y los ajustes. Con `docker run`, también guarda las imágenes de la galería. Compose escribe los resultados en la carpeta local `outputs/`.
+
+## Aplicaciones y agentes
+
+La API de imágenes está en `/v1` y usa el nombre de modelo `flux3-image-klein`. MCP está en `/mcp/`. El navegador y las API comparten la cola de la GPU.
+
+## Documentación
+
+[Guía breve de uso](docs/es/README.md) · [Guía de Docker Hub](docs/dockerhub.es.md) · [Pruebas de rendimiento](benchmarks/BENCHMARKS.md) · [Documentación técnica en inglés](docs/README.md)
+
+## Condiciones y licencias
+
+La generación se realiza localmente. El código de Studio tiene licencia Apache-2.0. Los modelos y los componentes de terceros tienen sus propias condiciones. [Condiciones del modelo](licenses/models/README.md) · [Avisos de terceros](THIRD_PARTY.md)
