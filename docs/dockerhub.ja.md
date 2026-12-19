@@ -36,4 +36,4 @@ docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus al
 
 画像はローカルで生成されます。Studio のコードは Apache-2.0 ライセンスです。モデルとサードパーティーのコンポーネントにはそれぞれの利用条件が適用されます。 [モデルの利用条件](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/licenses/models/README.md) · [サードパーティーの通知](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/THIRD_PARTY.md)
 
-[プロジェクト概要](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/README.ja.md) · [基本操作ガイド](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/docs/ja/README.md) · [ベンチマーク](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/benchmarks/BENCHMARKS.md) · [コンテナーのリリース](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/docs/RELEASING.md)
+[プロジェクト概要](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/docs/README.ja.md) · [基本操作ガイド](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/docs/ja/README.md) · [ベンチマーク](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/benchmarks/BENCHMARKS.md) · [コンテナーのリリース](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/docs/RELEASING.md)

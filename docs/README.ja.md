@@ -1,8 +1,8 @@
 # Hangry Labs Image Studio
 
-<p align="center"><a href="README.md">English</a> · <a href="README.nb.md">Norsk bokmål</a> · <a href="README.pl.md">Polski</a> · <strong>日本語</strong> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.nb.md">Norsk bokmål</a> · <a href="README.pl.md">Polski</a> · <strong>日本語</strong> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a></p>
 
-<p align="center"><img src="assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
+<p align="center"><img src="../assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
 
 FLUX.3 Image Klein を使って、ローカルで画像を生成・編集できます。ブラウザーの Studio、OpenAI 互換の画像 API、MCP に対応しています。
 
@@ -16,7 +16,7 @@ Docker Hub で `latest` タグが公開されたら、次のコマンドで起�
 docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:latest
 ```
 
-**http://localhost:7861/ja** を開きます。 初回の生成前にモデルの利用条件を確認してください。各バックエンドの初回利用時に、バージョンを固定したモデルファイルが永続ボリュームへダウンロードされます。`latest` と `latest_tiny` は同じコンテナーイメージを指します。 [モデルの利用条件](licenses/models/README.md)
+**http://localhost:7861/ja** を開きます。 初回の生成前にモデルの利用条件を確認してください。各バックエンドの初回利用時に、バージョンを固定したモデルファイルが永続ボリュームへダウンロードされます。`latest` と `latest_tiny` は同じコンテナーイメージを指します。 [モデルの利用条件](../licenses/models/README.md)
 
 ### ソースからビルド
 
@@ -50,8 +50,8 @@ Task をインストール済みの場合は、`task ui` でも起動できま�
 
 ## ドキュメント
 
-[基本操作ガイド](docs/ja/README.md) · [Docker Hub ガイド](docs/dockerhub.ja.md) · [ベンチマーク](benchmarks/BENCHMARKS.md) · [英語の技術ドキュメント](docs/README.md)
+[基本操作ガイド](ja/README.md) · [Docker Hub ガイド](dockerhub.ja.md) · [ベンチマーク](../benchmarks/BENCHMARKS.md) · [英語の技術ドキュメント](README.md)
 
 ## 利用条件とライセンス
 
-画像はローカルで生成されます。Studio のコードは Apache-2.0 ライセンスです。モデルとサードパーティーのコンポーネントにはそれぞれの利用条件が適用されます。 [モデルの利用条件](licenses/models/README.md) · [サードパーティーの通知](THIRD_PARTY.md)
+画像はローカルで生成されます。Studio のコードは Apache-2.0 ライセンスです。モデルとサードパーティーのコンポーネントにはそれぞれの利用条件が適用されます。 [モデルの利用条件](../licenses/models/README.md) · [サードパーティーの通知](../THIRD_PARTY.md)

@@ -4,7 +4,7 @@
 
 Ten przewodnik obejmuje najczęstsze zadania. Szczegóły dotyczące API, pomiarów i publikacji znajdziesz w przewodnikach po angielsku.
 
-[Opis projektu](../../README.pl.md) · [Przewodnik Docker Hub](../dockerhub.pl.md)
+[Opis projektu](../README.pl.md) · [Przewodnik Docker Hub](../dockerhub.pl.md)
 
 ## Generowanie i edycja
 

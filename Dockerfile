@@ -54,7 +54,8 @@ LABEL org.opencontainers.image.title="Hangry Labs Image Studio" \
       org.opencontainers.image.revision=$VCS_REF \
       org.opencontainers.image.created=$BUILD_DATE \
       org.opencontainers.image.version=$IMAGE_VERSION
-COPY VERSION NOTICE README*.md LICENSE* ./
+COPY VERSION NOTICE README.md LICENSE* ./
+COPY docs/README.*.md ./docs/
 COPY src/ ./src/
 COPY assets/ ./assets/
 COPY tools/probe_agent_api.py tools/probe_queue.py tools/probe_refine.py ./tools/

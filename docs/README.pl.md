@@ -1,8 +1,8 @@
 # Hangry Labs Image Studio
 
-<p align="center"><a href="README.md">English</a> · <a href="README.nb.md">Norsk bokmål</a> · <strong>Polski</strong> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.nb.md">Norsk bokmål</a> · <strong>Polski</strong> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a></p>
 
-<p align="center"><img src="assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
+<p align="center"><img src="../assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
 
 Twórz i edytuj obrazy lokalnie za pomocą FLUX.3 Image Klein. Korzystaj ze Studio w przeglądarce, interfejsu obrazów zgodnego z OpenAI lub MCP.
 
@@ -16,7 +16,7 @@ Gdy tag `latest` będzie dostępny w Docker Hub, uruchom Studio poniższym polec
 docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:latest
 ```
 
-Otwórz **http://localhost:7861/pl**. Przed pierwszą generacją przeczytaj warunki użycia modelu. Przy pierwszym użyciu danego trybu pliki modelu w ustalonej wersji są pobierane do trwałego woluminu. Tagi `latest` i `latest_tiny` wskazują ten sam obraz kontenera. [Warunki modelu](licenses/models/README.md)
+Otwórz **http://localhost:7861/pl**. Przed pierwszą generacją przeczytaj warunki użycia modelu. Przy pierwszym użyciu danego trybu pliki modelu w ustalonej wersji są pobierane do trwałego woluminu. Tagi `latest` i `latest_tiny` wskazują ten sam obraz kontenera. [Warunki modelu](../licenses/models/README.md)
 
 ### Budowanie ze źródeł
 
@@ -50,8 +50,8 @@ Interfejs obrazów znajduje się pod `/v1` i używa nazwy modelu `flux3-image-kl
 
 ## Dokumentacja
 
-[Krótki przewodnik](docs/pl/README.md) · [Przewodnik Docker Hub](docs/dockerhub.pl.md) · [Pomiary](benchmarks/BENCHMARKS.md) · [Dokumentacja techniczna po angielsku](docs/README.md)
+[Krótki przewodnik](pl/README.md) · [Przewodnik Docker Hub](dockerhub.pl.md) · [Pomiary](../benchmarks/BENCHMARKS.md) · [Dokumentacja techniczna po angielsku](README.md)
 
 ## Warunki i licencje
 
-Generowanie odbywa się lokalnie. Kod Studio jest objęty licencją Apache-2.0. Modele i komponenty zewnętrzne mają własne warunki. [Warunki modelu](licenses/models/README.md) · [Informacje o komponentach zewnętrznych](THIRD_PARTY.md)
+Generowanie odbywa się lokalnie. Kod Studio jest objęty licencją Apache-2.0. Modele i komponenty zewnętrzne mają własne warunki. [Warunki modelu](../licenses/models/README.md) · [Informacje o komponentach zewnętrznych](../THIRD_PARTY.md)

@@ -17,13 +17,18 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class LocalizationTests(unittest.TestCase):
     def test_translated_guides_link_to_local_setup_and_benchmarks(self):
+        landing = (ROOT / "README.md").read_text(encoding="utf-8")
         for locale in LOCALES[1:]:
-            readme = (ROOT / f"README.{locale}.md").read_text(encoding="utf-8")
-            self.assertNotIn("\ufffd", readme)
-            self.assertIn("task ui", readme)
-            self.assertIn("benchmarks/BENCHMARKS.md", readme)
-            guide = (ROOT / f"docs/{locale}/README.md").read_text(encoding="utf-8")
-            self.assertIn("../agent-api.md", guide)
+            with self.subTest(locale=locale):
+                filename = f"README.{locale}.md"
+                self.assertIn(f'href="docs/{filename}"', landing)
+                readme = (ROOT / "docs" / filename).read_text(encoding="utf-8")
+                self.assertNotIn("\ufffd", readme)
+                self.assertIn("task ui", readme)
+                self.assertIn("../benchmarks/BENCHMARKS.md", readme)
+                guide = (ROOT / f"docs/{locale}/README.md").read_text(encoding="utf-8")
+                self.assertIn(f"](../{filename})", guide)
+                self.assertIn("../agent-api.md", guide)
 
     def test_catalog_key_parity_placeholders_and_utf8(self):
         english = json.loads((STATIC / "locales/en.json").read_text(encoding="utf-8"))

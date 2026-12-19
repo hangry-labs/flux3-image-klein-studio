@@ -21,7 +21,7 @@ known diagnostic wrappers. Unknown service diagnostics remain verbatim. It does
 not translate user prompts, recipes, API fields/IDs or the fixed English adapter
 instructions. It does not qualify multilingual image-generation quality.
 
-Translated READMEs are `README.<locale>.md`. Docker Hub language links lead to
+Translated project READMEs are `docs/README.<locale>.md`. Docker Hub language links lead to
 `docs/dockerhub.<locale>.md`; each page uses absolute image and documentation URLs
 and fits the publication size limit. `docs/<locale>/README.md` provides a translated
 practical introduction. Detailed technical guides, benchmark data, release history

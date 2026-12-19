@@ -4,7 +4,7 @@
 
 Esta guía cubre las tareas habituales. Los detalles de la API, las mediciones y la publicación se explican en las guías en inglés.
 
-[Resumen del proyecto](../../README.es.md) · [Guía de Docker Hub](../dockerhub.es.md)
+[Resumen del proyecto](../README.es.md) · [Guía de Docker Hub](../dockerhub.es.md)
 
 ## Generación y edición
 

@@ -1,8 +1,10 @@
 # Documentation
 
-[English](README.md) · [Norsk bokmål](nb/README.md) · [Polski](pl/README.md) · [日本語](ja/README.md) · [简体中文](zh/README.md) · [Español](es/README.md)
+**Project READMEs** · [English](../README.md) · [Norsk bokmål](README.nb.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [简体中文](README.zh.md) · [Español](README.es.md)
 
-The browser interface, project READMEs, Docker Hub guides, and introductory guides are available in these six languages. Use the language selector in the Studio header. The technical guides below are maintained in English.
+**Getting started** · [English](studio.md) · [Norsk bokmål](nb/README.md) · [Polski](pl/README.md) · [日本語](ja/README.md) · [简体中文](zh/README.md) · [Español](es/README.md)
+
+Use the language selector in the Studio header to change the interface language. The technical guides below are maintained in English.
 
 - [Browser Studio](studio.md) covers setup, Generate, Refine, Gallery, System, and CLI use.
 - [HTTP and MCP](agent-api.md) covers endpoints, image sizes, and backend overrides.

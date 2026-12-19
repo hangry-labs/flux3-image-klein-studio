@@ -4,7 +4,7 @@
 
 本指南介绍常用操作。API 细节、测量结果和发布流程请参阅英文技术文档。
 
-[项目概览](../../README.zh.md) · [Docker Hub 指南](../dockerhub.zh.md)
+[项目概览](../README.zh.md) · [Docker Hub 指南](../dockerhub.zh.md)
 
 ## 生成和编辑
 

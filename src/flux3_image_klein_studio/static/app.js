@@ -12,6 +12,7 @@ const examples = [
   'A quiet bookshop on a rainy evening, warm light spilling onto cobblestones, cinematic photograph',
 ];
 const terminal = new Set(['completed', 'failed', 'cancelled']);
+const backendNames = new Map([['gguf', 'GGUF Q4'], ['nvfp4', 'Nunchaku Lite NVFP4']]);
 let view = 'generate', active = null, selected = null, config = null, polling = false, submitting = false;
 const storage = {get(key, fallback) {try {return sessionStorage.getItem(`klein-${key}`) || fallback;} catch {return fallback;}}, set(key, value) {try {sessionStorage.setItem(`klein-${key}`, value);} catch { /* Optional browser storage. */ }}};
 let noticeMessage = {source:'',values:[]};
@@ -93,13 +94,16 @@ function showResult(item) {
 }
 function resultMetadata(item) {
   $('result-meta').textContent = msg`${item.settings.width} × ${item.settings.height} · Seed ${item.settings.seed} · ${item.seconds.toFixed(2)} s generation`;
+  const backend = backendNames.get(item.settings.backend);
+  $('result-backend').textContent = backend || '';
+  $('result-backend').hidden = !backend;
 }
 function updateDownload() {
   if (!selected || !config) return;
   const format = config.download_formats.find(item => item.value === $('download-format').value);
   if (!format) return;
   $('download').href = `/api/jobs/${selected.id}/download?format=${format.value}`;
-  $('download').download = `flux2-${selected.settings.seed}.${format.extension}`;
+  $('download').download = `flux3-${selected.settings.seed}.${format.extension}`;
 }
 $('download-format').onchange = updateDownload;
 $('recipe').onclick = () => {
@@ -127,7 +131,7 @@ let galleryItems = [], marked = new Set(), pendingDelete = [], deleting = false;
 function selectionCount() { $('delete-selected').disabled = deleting || !marked.size; $('delete-selected').textContent = msg`Delete selected (${marked.size})`; }
 function clearResult() {
   selected = null; $('result-image').removeAttribute('src'); $('result-image').hidden = true;
-  $('result-actions').hidden = true; $('download').removeAttribute('href');
+  $('result-actions').hidden = true; $('result-backend').hidden = true; $('download').removeAttribute('href');
   $('result-title').textContent = msg('Room for an idea'); busy(active);
 }
 async function refreshGallery() {
@@ -225,7 +229,7 @@ async function residencyStatus() {
   if (document.hidden || !config) return;
   try {
     const status = await request('/api/status'); const model = status.model_residency;
-    $('runtime-backend').textContent = (model.backend || status.backend) === 'nvfp4' ? 'Nunchaku Lite NVFP4' : 'GGUF Q4';
+    $('runtime-backend').textContent = backendNames.get(model.backend || status.backend) || backendNames.get('gguf');
     $('model-state').textContent = model.state === 'ready' ? (model.keep_loaded ? msg('Weights loaded. Kept ready by the residency policy.') : msg`Weights loaded. Unload in ${model.unload_in_seconds} seconds if idle.`) : msg`Model ${msg(model.state)}.`;
     if ((!active || terminal.has(active.status)) && !refineRunning()) {
       if (status.queue.outstanding) runtimeState('busy', status.active_job ? msg('Generating image') : status.queue.processing ? msg('Preparing image download') : msg('Images queued'));

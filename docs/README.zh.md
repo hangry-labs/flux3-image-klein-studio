@@ -1,8 +1,8 @@
 # Hangry Labs Image Studio
 
-<p align="center"><a href="README.md">English</a> · <a href="README.nb.md">Norsk bokmål</a> · <a href="README.pl.md">Polski</a> · <a href="README.ja.md">日本語</a> · <strong>简体中文</strong> · <a href="README.es.md">Español</a></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.nb.md">Norsk bokmål</a> · <a href="README.pl.md">Polski</a> · <a href="README.ja.md">日本語</a> · <strong>简体中文</strong> · <a href="README.es.md">Español</a></p>
 
-<p align="center"><img src="assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
+<p align="center"><img src="../assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
 
 使用 FLUX.3 Image Klein 在本地生成和编辑图像。可通过浏览器中的 Studio、兼容 OpenAI 的图像 API 或 MCP 使用。
 
@@ -16,7 +16,7 @@ Docker Hub 提供 `latest` 标签后，运行以下命令启动 Studio。 [Docke
 docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:latest
 ```
 
-打开 **http://localhost:7861/zh**。 首次生成前，请查看模型使用条款。首次使用某个后端时，程序会将固定版本的模型文件下载到持久卷。`latest` 和 `latest_tiny` 指向同一个容器镜像。 [模型使用条款](licenses/models/README.md)
+打开 **http://localhost:7861/zh**。 首次生成前，请查看模型使用条款。首次使用某个后端时，程序会将固定版本的模型文件下载到持久卷。`latest` 和 `latest_tiny` 指向同一个容器镜像。 [模型使用条款](../licenses/models/README.md)
 
 ### 从源代码构建
 
@@ -50,8 +50,8 @@ docker compose up --build -d studio
 
 ## 文档
 
-[简明使用指南](docs/zh/README.md) · [Docker Hub 指南](docs/dockerhub.zh.md) · [基准测试](benchmarks/BENCHMARKS.md) · [英文技术文档](docs/README.md)
+[简明使用指南](zh/README.md) · [Docker Hub 指南](dockerhub.zh.md) · [基准测试](../benchmarks/BENCHMARKS.md) · [英文技术文档](README.md)
 
 ## 使用条款和许可证
 
-图像在本地生成。Studio 代码采用 Apache-2.0 许可证。模型和第三方组件各自适用相应条款。 [模型使用条款](licenses/models/README.md) · [第三方声明](THIRD_PARTY.md)
+图像在本地生成。Studio 代码采用 Apache-2.0 许可证。模型和第三方组件各自适用相应条款。 [模型使用条款](../licenses/models/README.md) · [第三方声明](../THIRD_PARTY.md)

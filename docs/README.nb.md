@@ -1,8 +1,8 @@
 # Hangry Labs Image Studio
 
-<p align="center"><a href="README.md">English</a> · <strong>Norsk bokmål</strong> · <a href="README.pl.md">Polski</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a></p>
+<p align="center"><a href="../README.md">English</a> · <strong>Norsk bokmål</strong> · <a href="README.pl.md">Polski</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a></p>
 
-<p align="center"><img src="assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
+<p align="center"><img src="../assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
 
 Lag og rediger bilder lokalt med FLUX.3 Image Klein. Bruk Studio i nettleseren, det OpenAI-kompatible bilde-API-et eller MCP.
 
@@ -16,7 +16,7 @@ Når `latest` er tilgjengelig på Docker Hub, kan du starte Studio med kommandoe
 docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:latest
 ```
 
-Åpne **http://localhost:7861/nb**. Les modellvilkårene før første generering. Første gang du bruker et kjøremiljø, lastes de låste modellfilene ned til det permanente volumet. `latest` og `latest_tiny` viser til samme containerbilde. [Modellvilkår](licenses/models/README.md)
+Åpne **http://localhost:7861/nb**. Les modellvilkårene før første generering. Første gang du bruker et kjøremiljø, lastes de låste modellfilene ned til det permanente volumet. `latest` og `latest_tiny` viser til samme containerbilde. [Modellvilkår](../licenses/models/README.md)
 
 ### Bygg fra kildekoden
 
@@ -50,8 +50,8 @@ Bilde-API-et ligger på `/v1` og bruker modellnavnet `flux3-image-klein`. MCP er
 
 ## Dokumentasjon
 
-[Kort brukerveiledning](docs/nb/README.md) · [Docker Hub-veiledning](docs/dockerhub.nb.md) · [Målinger](benchmarks/BENCHMARKS.md) · [Teknisk dokumentasjon på engelsk](docs/README.md)
+[Kort brukerveiledning](nb/README.md) · [Docker Hub-veiledning](dockerhub.nb.md) · [Målinger](../benchmarks/BENCHMARKS.md) · [Teknisk dokumentasjon på engelsk](README.md)
 
 ## Vilkår og lisenser
 
-Bildegenereringen kjører lokalt. Studio-koden har Apache-2.0-lisens. Modeller og tredjepartskomponenter har egne vilkår. [Modellvilkår](licenses/models/README.md) · [Tredjepartsmerknader](THIRD_PARTY.md)
+Bildegenereringen kjører lokalt. Studio-koden har Apache-2.0-lisens. Modeller og tredjepartskomponenter har egne vilkår. [Modellvilkår](../licenses/models/README.md) · [Tredjepartsmerknader](../THIRD_PARTY.md)

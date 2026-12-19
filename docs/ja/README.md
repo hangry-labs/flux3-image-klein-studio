@@ -4,7 +4,7 @@
 
 このガイドでは基本操作を説明します。API の詳細、測定結果、公開手順は英語の技術ドキュメントをご覧ください。
 
-[プロジェクト概要](../../README.ja.md) · [Docker Hub ガイド](../dockerhub.ja.md)
+[プロジェクト概要](../README.ja.md) · [Docker Hub ガイド](../dockerhub.ja.md)
 
 ## 生成と編集
 

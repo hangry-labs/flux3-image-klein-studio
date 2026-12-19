@@ -1,6 +1,6 @@
 # Hangry Labs Image Studio
 
-<p align="center"><strong>English</strong> · <a href="README.nb.md">Norsk bokmål</a> · <a href="README.pl.md">Polski</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <a href="README.es.md">Español</a></p>
+<p align="center"><strong>English</strong> · <a href="docs/README.nb.md">Norsk bokmål</a> · <a href="docs/README.pl.md">Polski</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.zh.md">简体中文</a> · <a href="docs/README.es.md">Español</a></p>
 
 <p align="center"><img src="assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
 

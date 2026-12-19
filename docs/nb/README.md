@@ -4,7 +4,7 @@
 
 Denne veiledningen dekker de vanligste oppgavene. Detaljer om API, målinger og publisering finnes i de engelske veiledningene.
 
-[Prosjektoversikt](../../README.nb.md) · [Docker Hub-veiledning](../dockerhub.nb.md)
+[Prosjektoversikt](../README.nb.md) · [Docker Hub-veiledning](../dockerhub.nb.md)
 
 ## Generering og redigering
 

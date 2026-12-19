@@ -1,8 +1,8 @@
 # Hangry Labs Image Studio
 
-<p align="center"><a href="README.md">English</a> · <a href="README.nb.md">Norsk bokmål</a> · <a href="README.pl.md">Polski</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <strong>Español</strong></p>
+<p align="center"><a href="../README.md">English</a> · <a href="README.nb.md">Norsk bokmål</a> · <a href="README.pl.md">Polski</a> · <a href="README.ja.md">日本語</a> · <a href="README.zh.md">简体中文</a> · <strong>Español</strong></p>
 
-<p align="center"><img src="assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
+<p align="center"><img src="../assets/ui/header.webp" width="840" alt="Hangry Labs Image Studio"></p>
 
 Genera y edita imágenes localmente con FLUX.3 Image Klein. Usa Studio en el navegador, la API de imágenes compatible con OpenAI o MCP.
 
@@ -16,7 +16,7 @@ Cuando la etiqueta `latest` esté disponible en Docker Hub, inicia Studio con es
 docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:latest
 ```
 
-Abre **http://localhost:7861/es**. Consulta las condiciones del modelo antes de generar por primera vez. El primer uso de cada motor descarga al volumen persistente la versión fijada de sus archivos. `latest` y `latest_tiny` apuntan a la misma imagen del contenedor. [Condiciones del modelo](licenses/models/README.md)
+Abre **http://localhost:7861/es**. Consulta las condiciones del modelo antes de generar por primera vez. El primer uso de cada motor descarga al volumen persistente la versión fijada de sus archivos. `latest` y `latest_tiny` apuntan a la misma imagen del contenedor. [Condiciones del modelo](../licenses/models/README.md)
 
 ### Compilar desde el código fuente
 
@@ -50,8 +50,8 @@ La API de imágenes está en `/v1` y usa el nombre de modelo `flux3-image-klein`
 
 ## Documentación
 
-[Guía breve de uso](docs/es/README.md) · [Guía de Docker Hub](docs/dockerhub.es.md) · [Pruebas de rendimiento](benchmarks/BENCHMARKS.md) · [Documentación técnica en inglés](docs/README.md)
+[Guía breve de uso](es/README.md) · [Guía de Docker Hub](dockerhub.es.md) · [Pruebas de rendimiento](../benchmarks/BENCHMARKS.md) · [Documentación técnica en inglés](README.md)
 
 ## Condiciones y licencias
 
-La generación se realiza localmente. El código de Studio tiene licencia Apache-2.0. Los modelos y los componentes de terceros tienen sus propias condiciones. [Condiciones del modelo](licenses/models/README.md) · [Avisos de terceros](THIRD_PARTY.md)
+La generación se realiza localmente. El código de Studio tiene licencia Apache-2.0. Los modelos y los componentes de terceros tienen sus propias condiciones. [Condiciones del modelo](../licenses/models/README.md) · [Avisos de terceros](../THIRD_PARTY.md)
