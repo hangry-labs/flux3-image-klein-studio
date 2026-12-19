@@ -12,7 +12,7 @@ Generate and edit images locally with Black Forest Labs’ FLUX.3 Image Klein mo
 
 Choose English, Norwegian Bokmål, Polish, Japanese, Simplified Chinese, or Spanish from the Studio header. You can also open a language URL such as `http://localhost:7861/pl`. Changing language keeps your current work. [Documentation index](docs/README.md)
 
-Source release **v1.0.0**.
+Development version **v1.1.0-snapshot**.
 
 ## Run locally
 
@@ -76,6 +76,17 @@ Memory, speed, and fixed-seed checks have separate reports. Compare the backends
 The Apache-2.0 license covers the Studio application. Models, third-party software, and branded artwork have their own terms. [Application license](LICENSE) · [Notices](NOTICE) · [Third-party inventory](THIRD_PARTY.md) · [Model terms](licenses/models/README.md) · [Artwork](assets/README.md)
 
 ## Version history
+
+<details>
+<summary><strong>v1.1.0-snapshot development notes</strong></summary>
+
+### v1.1.0-snapshot
+
+Development version after `v1.0.0`. Rolling `latest` and `latest_tiny` tags follow `main`; immutable release tags remain unchanged.
+
+- No changes recorded yet.
+
+</details>
 
 <details>
 <summary><strong>v1.0.0 release notes</strong></summary>
