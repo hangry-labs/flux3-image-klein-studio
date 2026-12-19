@@ -6,7 +6,9 @@
 
 Generate and edit images locally with Black Forest Labs’ FLUX.3 Image Klein model. The browser Studio offers reference-based edits, a gallery with reusable recipes, and GPU controls. Apps and agents can connect through the OpenAI-compatible Images API or MCP.
 
-**GGUF Q4** is the default for its lower VRAM use. **Nunchaku Lite NVFP4** is an option on compatible Blackwell GPUs with more headroom. Start at 1024×1024 and four steps. [Backend profiles and measured results](benchmarks/BENCHMARKS.md)
+[Project site and prompt gallery](https://hangry-labs.github.io/flux3-image-klein-studio/)
+
+**GGUF Q4** is the default for its lower VRAM use. **Nunchaku Lite NVFP4** is an option on compatible Blackwell GPUs with more headroom. Start at 1024×1024 with the 16-step default. Choose four steps in Studio or the CLI for a quick preview. [Backend profiles and measured results](benchmarks/BENCHMARKS.md) · [Model card](https://huggingface.co/black-forest-labs/flux-3-image-klein)
 
 Choose English, Norwegian Bokmål, Polish, Japanese, Simplified Chinese, or Spanish from the Studio header. You can also open a language URL such as `http://localhost:7861/pl`. Changing language keeps your current work. [Documentation index](docs/README.md)
 
@@ -38,7 +40,7 @@ The Compose service binds to loopback and uses the same named data volume. Compo
 
 ## Generate and refine
 
-- **Generate** from a description. Start at 1024×1024 with four steps, then choose a larger canvas based on available VRAM.
+- **Generate** from a description. Use **Try a prompt** for a complete scene caption and a 16-step example. Choose a larger canvas based on available VRAM.
 - **Refine** an uploaded image or send a generated result to Refine. For example, ask to change a blue mug to red while keeping the desk and lighting. Compare the result with its reference and select **Use this result** to continue editing.
 - **Save to Gallery** when you want to keep an image and its recipe. Download PNG, lossless WebP, or JPEG, or reuse a saved recipe.
 - **System** selects the backend, controls how long weights stay loaded, and shows GPU use. VAE tiling is off by default. Enable **Always on** or **Per resolution** to lower VAE memory use. When enabled, the runtime targets 1024×1024 tiles. Tiling can shift colors, so keep it off for edits where color matters. [Tiling results](benchmarks/history/README.md#tile-size-sweep-on-the-15361536-mug)
@@ -54,7 +56,7 @@ Check the runtime, optionally download the selected model ahead of time, or gene
 ```shell
 docker compose run --rm studio doctor --backend gguf
 docker compose run --rm studio download --backend gguf
-docker compose run --rm studio generate --backend gguf --width 1024 --height 1024 --steps 4 --output-dir /app/persistent/outputs --prompt "A blue ceramic mug on a walnut desk"
+docker compose run --rm studio generate --backend gguf --width 1024 --height 1024 --output-dir /app/persistent/outputs --prompt "A blue ceramic mug on a walnut desk"
 ```
 
 With [Task](https://taskfile.dev/) installed, `task ui` starts the Studio. `task model:download BACKEND=gguf` and `task generate BACKEND=gguf` use the same Compose service. Use `BACKEND=nvfp4` to select Lite. Once the cache is populated, set `STUDIO_OFFLINE=1` for offline use. [CLI options and native Windows GGUF setup](docs/studio.md#cli-and-local-model-files)

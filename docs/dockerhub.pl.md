@@ -20,7 +20,7 @@ Otwórz **http://localhost:7861/pl**. Przed pierwszą generacją przeczytaj waru
 
 ## Generowanie i edycja
 
-Zacznij od rozdzielczości 1024×1024 i czterech kroków. Opisz obiekt, otoczenie i oświetlenie. Prześlij obraz referencyjny lub edytuj wygenerowany wynik. Opisz zmianę, porównaj wynik z obrazem referencyjnym i użyj wyniku jako punktu wyjścia do kolejnej edycji.
+Zacznij od rozdzielczości 1024×1024 i 16 kroków. Opisz obiekt, otoczenie i oświetlenie. Prześlij obraz referencyjny lub edytuj wygenerowany wynik. Opisz zmianę, porównaj wynik z obrazem referencyjnym i użyj wyniku jako punktu wyjścia do kolejnej edycji.
 
 Włącz zapis w Galerii przed generowaniem, aby zachować obraz i jego ustawienia. Niezapisane podglądy są tymczasowe. Obrazy można pobrać jako PNG, bezstratny WebP lub JPEG. W panelu System wybierz tryb i ustaw czas bezczynności modelu. Kafelkowanie VAE jest domyślnie wyłączone. Możesz je włączyć dla wszystkich zadań lub wybranych rozdzielczości. Kafelkowanie oszczędza VRAM i może zmieniać kolory.
 

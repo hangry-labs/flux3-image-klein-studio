@@ -20,7 +20,7 @@ Abre **http://localhost:7861/es**. Consulta las condiciones del modelo antes de 
 
 ## Generación y edición
 
-Empieza con 1024×1024 y cuatro pasos. Describe el sujeto, el entorno y la iluminación. Sube una imagen de referencia o envía un resultado a edición. Describe el cambio, compara el resultado con la referencia y úsalo como punto de partida para otra edición.
+Empieza con 1024×1024 y 16 pasos. Describe el sujeto, el entorno y la iluminación. Sube una imagen de referencia o envía un resultado a edición. Describe el cambio, compara el resultado con la referencia y úsalo como punto de partida para otra edición.
 
 Activa el guardado en la galería antes de generar para conservar la imagen y sus parámetros. Las vistas previas sin guardar son temporales. Puedes descargar PNG, WebP sin pérdida o JPEG. Elige el motor y el tiempo de inactividad del modelo en Sistema. La división en mosaicos de la VAE está desactivada de forma predeterminada. Puedes activarla para todos los trabajos o para resoluciones concretas. Reduce el uso de VRAM y puede cambiar los colores.
 

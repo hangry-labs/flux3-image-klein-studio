@@ -48,6 +48,7 @@ class StudioTests(unittest.TestCase):
             self.assertEqual(self.client.get("/").status_code, 200)
             response = self.client.get("/api/status")
             self.assertFalse(response.json()["offloading"])
+            self.assertEqual(response.json()["defaults"]["steps"], 16)
             self.assertEqual(response.headers["cache-control"], "no-store")
             for file in (
                 "app.js",
@@ -92,6 +93,7 @@ class StudioTests(unittest.TestCase):
                     prompt="desk",
                     width=768,
                     height=768,
+                    steps=4,
                     backend="gguf",
                     vae_tiling=False,
                 )
@@ -101,6 +103,7 @@ class StudioTests(unittest.TestCase):
         self.assertTrue(tiled["settings"]["vae_tiling"])
         self.assertFalse(untiled["settings"]["vae_tiling"])
         self.assertEqual(override["settings"]["backend"], "gguf")
+        self.assertEqual(override["settings"]["steps"], 4)
         self.assertFalse(override["settings"]["vae_tiling"])
         updated = self.client.put("/api/settings", json={"idle_seconds": 20})
         self.assertEqual(updated.json()["backend"], "nvfp4")

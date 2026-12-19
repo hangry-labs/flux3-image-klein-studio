@@ -18,6 +18,7 @@ from PIL import Image
 from .build_info import offline_default
 from .model_assets import gguf_assets
 from .model_catalog import (
+    DEFAULT_STEPS,
     DEFAULT_VAE_TILE_SIZE,
     GGUF_RUNTIME_REVISION,
     MODEL_ID,
@@ -95,7 +96,7 @@ class GGUFWorker:
                 "--cfg-scale",
                 "1.0",
                 "--steps",
-                "4",
+                str(DEFAULT_STEPS),
                 "--sampling-method",
                 "euler",
                 "--scheduler",

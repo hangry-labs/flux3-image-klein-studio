@@ -8,7 +8,7 @@ Denne veiledningen dekker de vanligste oppgavene. Detaljer om API, målinger og 
 
 ## Generering og redigering
 
-Start med 1024×1024 og fire steg. Beskriv motivet, omgivelsene og lyset.
+Start med 1024×1024 og 16 steg. Beskriv motivet, omgivelsene og lyset.
 
 Last opp et referansebilde eller send et generert resultat til redigering. Beskriv endringen, sammenlign resultatet med referansen og bruk resultatet som utgangspunkt for neste runde.
 

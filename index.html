@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101817">
+  <meta name="description" content="Explore images made with FLUX.3 Image Klein, try their prompts, and run Hangry Labs Image Studio locally with Docker.">
+  <title>Hangry Labs Image Studio</title>
+  <link rel="icon" href="assets/ui/favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="website/landing.css">
+  <script type="module" src="website/landing.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-shell">
+      <a class="brand" href="https://hangrylabs.app/"><img src="assets/hangrylabs_logo.webp" width="35" height="35" alt=""><span>Hangry Labs</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#gallery">Gallery</a>
+        <a href="#studio">Studio</a>
+        <a href="#memory">GPU memory</a>
+        <a href="https://github.com/hangry-labs/flux3-image-klein-studio">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="kicker">FLUX.3 Image Klein</p>
+        <h1 id="hero-heading">Image Studio</h1>
+        <p class="hero-description">Generate and edit images on your own GPU. Start with a prompt, refine a picture in the browser, and keep the recipes you want to use again.</p>
+        <div class="actions">
+          <a class="button primary" href="#gallery">Explore the gallery <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#install">Run with Docker</a>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="website/gallery/alpine-view.webp" width="1920" height="1088" alt="Morning mist above an alpine lake with a red jacket hanging on a trail fence" fetchpriority="high">
+        <figcaption><span>Above the valley</span><span>Generated in Studio</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="gallery" class="section" aria-labelledby="gallery-heading">
+      <div class="section-heading">
+        <div><p class="kicker">Prompt gallery</p><h2 id="gallery-heading">Everyday scenes, imagined.</h2></div>
+        <p>Browse fictional portraits, places, and unusual scenes rendered locally at 16 steps. Open an image for its full prompt and settings.</p>
+      </div>
+      <div class="filters" aria-label="Filter images">
+        <button type="button" data-filter="All" aria-pressed="true">All</button>
+        <button type="button" data-filter="People" aria-pressed="false">People</button>
+        <button type="button" data-filter="Places" aria-pressed="false">Places</button>
+        <button type="button" data-filter="Unexpected" aria-pressed="false">Unexpected</button>
+      </div>
+      <p id="gallery-status" class="status" role="status"></p>
+      <div id="gallery-grid" class="gallery-grid"></div>
+      <noscript><p>The interactive gallery requires JavaScript. <a href="website/gallery/alpine-view.webp">Open the featured image</a>.</p></noscript>
+    </section>
+
+    <section id="studio" class="section" aria-labelledby="studio-heading">
+      <div class="section-heading">
+        <div><p class="kicker">Browser Studio</p><h2 id="studio-heading">From prompt to picture.</h2></div>
+        <p>Set the canvas and seed, compare a reference with its edit, or check GPU memory and choose a backend in System.</p>
+      </div>
+      <div class="studio-showcase">
+        <div class="shot-bar">
+          <div class="shot-controls" aria-label="Studio screenshots">
+            <button type="button" data-shot="generate" aria-pressed="true">Generate</button>
+            <button type="button" data-shot="system" aria-pressed="false">System</button>
+          </div>
+          <a id="shot-link" href="website/media/studio-generate.webp" target="_blank" rel="noopener">Full size <span aria-hidden="true">↗</span></a>
+        </div>
+        <img id="studio-shot" src="website/media/studio-generate.webp" width="1440" height="1000" loading="lazy" alt="Studio Generate tab with the prompt, canvas and seed settings beside an image result">
+      </div>
+      <a class="text-link" href="https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/docs/studio.md">Read the Studio guide <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section id="memory" class="section memory" aria-labelledby="memory-heading">
+      <div class="section-heading">
+        <div><p class="kicker">Local performance</p><h2 id="memory-heading">What fits in VRAM?</h2></div>
+        <p>These four-step preview benchmarks used GGUF Q4 on a shared RTX 5070 Ti with tiling off. VRAM is peak use above baseline. Times are warmed medians from separate runs.</p>
+      </div>
+      <div class="memory-panel">
+        <div class="memory-chart" aria-label="Peak VRAM above baseline and warmed generation time">
+          <div class="memory-row">
+            <div><strong>1024 × 1024</strong><span>9,278 MiB · 2.68 s</span></div>
+            <div class="bar-track" aria-hidden="true"><span style="--bar-size:56.63%"></span></div>
+          </div>
+          <div class="memory-row">
+            <div><strong>1536 × 1536</strong><span>13,588 MiB · 6.73 s</span></div>
+            <div class="bar-track" aria-hidden="true"><span style="--bar-size:82.93%"></span></div>
+          </div>
+          <div class="chart-scale" aria-hidden="true"><span>0</span><span>8 GiB</span><span>16 GiB</span></div>
+        </div>
+        <div class="memory-note">
+          <h3>More room for larger images</h3>
+          <p>VAE tiling can lower decode memory and shift colors. The gallery uses untiled 16-step renders. Studio also offers Lite NVFP4 on compatible Blackwell GPUs.</p>
+          <a class="text-link" href="https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/benchmarks/BENCHMARKS.md">See measurements and methodology <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section install" aria-labelledby="install-heading">
+      <div><p class="kicker">Self-hosted</p><h2 id="install-heading">Run Image Studio.</h2><p>Use Docker with NVIDIA GPU support, then open <a href="http://localhost:7861">localhost:7861</a>. The first generation downloads the selected model into the persistent volume.</p></div>
+      <div class="install-command">
+        <button id="copy-command" class="button" type="button">Copy command</button>
+        <pre><code id="docker-command">docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:latest</code></pre>
+        <div class="install-links">
+          <a href="https://hub.docker.com/r/hangrylabs/flux3-image-klein-studio">Docker Hub ↗</a>
+          <a href="https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/docs/README.md">Documentation ↗</a>
+          <a href="https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/licenses/models/README.md">Model terms ↗</a>
+        </div>
+        <p id="copy-status" class="status" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <span>Hangry Labs Image Studio</span>
+    <span>Gallery images are AI-generated with FLUX.3 Image Klein. People and events are fictional.</span>
+  </footer>
+
+  <dialog id="image-dialog" class="image-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-layout">
+      <img id="dialog-image" alt="">
+      <section class="dialog-copy">
+        <form method="dialog"><button class="button close" aria-label="Close image">Close <span aria-hidden="true">×</span></button></form>
+        <p class="kicker">AI-generated example</p>
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-settings"></p>
+        <h3>Prompt</h3>
+        <p id="dialog-prompt"></p>
+        <div class="actions"><button type="button" id="copy-prompt" class="button">Copy prompt</button><a id="dialog-download" class="button" download>Download image</a></div>
+        <p id="prompt-status" class="status" role="status"></p>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

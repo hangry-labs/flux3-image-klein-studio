@@ -22,7 +22,7 @@ Review the model terms, then describe an image and select **Generate image**. Th
 
 ## What you can do
 
-- **Generate** square, portrait, and landscape images. Start at 1024×1024 with four steps.
+- **Generate** square, portrait, and landscape images. Start at 1024×1024 with 16 steps.
 - **Refine** an uploaded image or generated result. Describe the changes and compare the result with its reference.
 - **Save to Gallery** and reopen saved recipes. Download PNG, lossless WebP, or JPEG.
 - **Choose a backend** in System. GGUF Q4 is the default. Lite NVFP4 requires a compatible Linux Blackwell CUDA runtime and more VRAM for comparable settings.

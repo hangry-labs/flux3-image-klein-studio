@@ -145,7 +145,7 @@ class AgentAPITests(unittest.TestCase):
                     self.assertEqual(image.size, size)
                 self.assertEqual(data["studio"]["seed"], 12345)
                 self.assertFalse(data["studio"]["save_gallery"])
-                self.assertEqual(self.requests[-1]["steps"], 4)
+                self.assertEqual(self.requests[-1]["steps"], 16)
         self.assertEqual(self.client.get("/api/jobs").json(), [])
         standard = self.client.post(
             "/v1/images/generations", json={"prompt": "test", "size": "1536x1024"}
@@ -507,6 +507,7 @@ class AgentAPITests(unittest.TestCase):
         self.assertFalse(result.get("isError"), result)
         metadata = result["structuredContent"]
         self.assertEqual(metadata["seed"], 7)
+        self.assertEqual(metadata["steps"], 16)
         self.assertEqual(metadata["resolution"], "portrait_small")
         block = next(c for c in result["content"] if c["type"] == "image")
         self.assertEqual(block["mimeType"], "image/webp")

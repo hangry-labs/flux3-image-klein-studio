@@ -5,6 +5,7 @@ from typing import Literal
 Backend = Literal["gguf", "nvfp4"]
 
 DEFAULT_BACKEND = "gguf"
+DEFAULT_STEPS = 16
 DEFAULT_VAE_TILE_SIZE = 1024
 FLUX_LICENSE_URL = (
     "https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/LICENSE.md"

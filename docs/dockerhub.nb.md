@@ -20,7 +20,7 @@ docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus al
 
 ## Generering og redigering
 
-Start med 1024×1024 og fire steg. Beskriv motivet, omgivelsene og lyset. Last opp et referansebilde eller send et generert resultat til redigering. Beskriv endringen, sammenlign resultatet med referansen og bruk resultatet som utgangspunkt for neste runde.
+Start med 1024×1024 og 16 steg. Beskriv motivet, omgivelsene og lyset. Last opp et referansebilde eller send et generert resultat til redigering. Beskriv endringen, sammenlign resultatet med referansen og bruk resultatet som utgangspunkt for neste runde.
 
 Velg lagring i galleriet før generering for å beholde bildet og oppskriften. Forhåndsvisninger som ikke lagres, er midlertidige. Last ned PNG, tapsfri WebP eller JPEG. Velg kjøremiljø og modellens inaktivitetstid i System. VAE-flisdeling er av som standard. Du kan slå den på for alle jobber eller for bestemte oppløsninger. Flisdeling sparer VRAM og kan endre fargene.
 

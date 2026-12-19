@@ -8,7 +8,7 @@ Esta guía cubre las tareas habituales. Los detalles de la API, las mediciones y
 
 ## Generación y edición
 
-Empieza con 1024×1024 y cuatro pasos. Describe el sujeto, el entorno y la iluminación.
+Empieza con 1024×1024 y 16 pasos. Describe el sujeto, el entorno y la iluminación.
 
 Sube una imagen de referencia o envía un resultado a edición. Describe el cambio, compara el resultado con la referencia y úsalo como punto de partida para otra edición.
 

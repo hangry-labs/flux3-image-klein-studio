@@ -6,7 +6,7 @@ The service binds to loopback. Compose accepts `STUDIO_PORT` to change the host 
 
 ## Generate, refine, and save
 
-In **Generate**, describe the subject, setting, and lighting. Start at 1024×1024 with four steps. **Random seed** is enabled initially. Turn it off to reuse a seed with the same settings. Save the image and recipe if you need the original result. [Fixed-seed results](../benchmarks/fixed-seed/BENCHMARKS.md)
+In **Generate**, describe the subject, setting, and lighting. Generate and Refine start with 16 steps. Choose four steps for a quick preview. **Try a prompt** fills in a complete scene caption and a roughly megapixel canvas, with the default step count. **Random seed** is enabled initially. Turn it off to reuse a seed with the same settings. Save the image and recipe if you need the original result. [Fixed-seed results](../benchmarks/fixed-seed/BENCHMARKS.md) · [Model card](https://huggingface.co/black-forest-labs/flux-3-image-klein)
 
 To edit, choose **Send to Refine** on a result or open **Refine** and upload a reference. Describe the change and identify what to preserve. Compare the reference and result side by side, then choose **Use this result** for another editing pass. Reference images add GPU work and memory. The benchmark tables describe text-to-image runs. [Benchmark scope](../benchmarks/README.md)
 
@@ -30,7 +30,7 @@ The bundled Linux GGUF binary uses CUDA 12.6. On Blackwell, the first render on 
 
 ```shell
 python -m flux3_image_klein_studio download --backend gguf
-python -m flux3_image_klein_studio generate --backend gguf --width 1024 --height 1024 --steps 4
+python -m flux3_image_klein_studio generate --backend gguf --width 1024 --height 1024
 python -m flux3_image_klein_studio generate --backend nvfp4 --vae-tiling --output-dir outputs
 ```
 

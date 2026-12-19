@@ -4,7 +4,7 @@ vars:
   BACKEND: gguf
   WIDTH: '1024'
   HEIGHT: '1024'
-  STEPS: '4'
+  STEPS: '16'
   SEED: '12345'
   VAE_TILING: ''
 

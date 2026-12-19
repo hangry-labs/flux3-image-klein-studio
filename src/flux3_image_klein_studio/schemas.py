@@ -2,7 +2,7 @@
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from .adapters import EDIT_PROMPTS, AnyAdapter, edit_details
-from .model_catalog import Backend
+from .model_catalog import DEFAULT_STEPS, Backend
 
 
 class Generation(BaseModel):
@@ -11,7 +11,7 @@ class Generation(BaseModel):
     seed: int = Field(default=12345, ge=0, le=2**63 - 1)
     width: int = Field(default=1024, ge=64, le=3840, multiple_of=16)
     height: int = Field(default=1024, ge=64, le=3840, multiple_of=16)
-    steps: int = Field(default=4, ge=1, le=50)
+    steps: int = Field(default=DEFAULT_STEPS, ge=1, le=50)
     backend: Backend | None = None
     vae_tiling: bool | None = None
     save_gallery: bool = False

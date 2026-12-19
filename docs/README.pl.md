@@ -32,7 +32,7 @@ Otwórz **http://localhost:7861/pl**.
 
 ## Generowanie i edycja
 
-Zacznij od rozdzielczości 1024×1024 i czterech kroków. Opisz obiekt, otoczenie i oświetlenie.
+Zacznij od rozdzielczości 1024×1024 i 16 kroków. Opisz obiekt, otoczenie i oświetlenie.
 
 Prześlij obraz referencyjny lub edytuj wygenerowany wynik. Opisz zmianę, porównaj wynik z obrazem referencyjnym i użyj wyniku jako punktu wyjścia do kolejnej edycji.
 

@@ -27,7 +27,7 @@ from .model_catalog import BACKENDS, Backend
 SKILL_URI = "flux3-image-klein-studio://skills/image-generation"
 SKILL_PATH = "/skills/image-generation/SKILL.md"
 SKILL_FILE = Path(__file__).with_name("skills") / "image-generation" / "SKILL.md"
-SKILL_VERSION = "8"
+SKILL_VERSION = "9"
 
 
 class ResolutionServer(MCPServer):

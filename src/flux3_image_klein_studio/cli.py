@@ -9,7 +9,7 @@ import threading
 from pathlib import Path
 from uuid import uuid4
 
-from .model_catalog import BACKENDS, DEFAULT_BACKEND, FLUX_LICENSE_URL
+from .model_catalog import BACKENDS, DEFAULT_BACKEND, DEFAULT_STEPS, FLUX_LICENSE_URL
 
 DEFAULT_PROMPT = "A glass robot tending orchids in a sunlit greenhouse, cinematic lighting, highly detailed"
 
@@ -27,7 +27,7 @@ def parser():
     command = commands.add_parser("generate")
     command.add_argument("--backend", choices=BACKENDS, default=DEFAULT_BACKEND)
     command.add_argument("--prompt", default=DEFAULT_PROMPT)
-    command.add_argument("--steps", type=int, default=4)
+    command.add_argument("--steps", type=int, default=DEFAULT_STEPS)
     command.add_argument("--seed", type=int, default=12345)
     command.add_argument("--width", type=int, default=1024)
     command.add_argument("--height", type=int, default=1024)

@@ -69,6 +69,7 @@ class RefineTests(unittest.TestCase):
             http.json()["studio"],
             mcp["structuredContent"],
         ]:
+            self.assertEqual(recipe["steps"], 16)
             self.assertEqual(
                 [r["pixel_sha256"] for r in recipe["references"]], expected
             )

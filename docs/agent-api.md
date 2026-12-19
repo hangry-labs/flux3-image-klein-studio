@@ -57,7 +57,7 @@ Path("lighthouse.webp").write_bytes(base64.b64decode(result.data[0].b64_json))
 | `output_format` | `png`, lossless `webp`, or `jpeg`. Defaults to PNG. |
 | `save_gallery` | Defaults to `false`. Set to `true` to keep the image and recipe in Gallery. |
 
-The local API uses four steps and returns inline `b64_json`. It accepts `quality` values `auto` and `standard` for the same profile. Requests for streaming or URL outputs return a validation error. With the OpenAI Python client, put local options such as `backend`, `seed`, `vae_tiling`, and named `size` values in `extra_body`.
+The Images API and MCP use 16 steps for both generation and editing. The Images API returns inline `b64_json` and accepts `quality` values `auto` and `standard` for the same profile. Requests for streaming or URL outputs return a validation error. With the OpenAI Python client, put local options such as `backend`, `seed`, `vae_tiling`, and named `size` values in `extra_body`.
 
 The response includes `created`, `data`, `size`, `output_format`, and `studio`. For one image, `studio` is its recipe. For a batch, it has `count` and a matching `images` array. The recipe includes the job ID, actual backend, checkpoint revision, tiling choice, seed, queue wait, and original RGB pixel hash. JPEG encoding can change pixel values. Collect the recipe together with the image if you need to compare runs. [Fixed-seed results](../benchmarks/fixed-seed/BENCHMARKS.md)
 

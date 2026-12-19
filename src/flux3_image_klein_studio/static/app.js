@@ -3,14 +3,9 @@ import {loadResolutionSettings} from './resolutions.js';
 import {initializeRefine, configureRefine, refineFromJob, reviewRefinement, refineRunning} from './refine.js';
 import {initializeShell, runtimeState} from './shell.js';
 import {initializeGPU} from './gpu-monitor.js';
+import {examplePrompts} from './example-prompts.js';
 await initializeI18n();
 const $ = (id) => document.getElementById(id);
-const examples = [
-  'A glass robot tending orchids in a sunlit greenhouse, cinematic lighting, highly detailed',
-  'A tiny lighthouse on a floating island above a sea of clouds, warm sunset, intricate illustration',
-  'A small orange sailboat on a calm mountain lake at sunrise, realistic photograph',
-  'A quiet bookshop on a rainy evening, warm light spilling onto cobblestones, cinematic photograph',
-];
 const terminal = new Set(['completed', 'failed', 'cancelled']);
 const backendNames = new Map([['gguf', 'GGUF Q4'], ['nvfp4', 'Nunchaku Lite NVFP4']]);
 let view = 'generate', active = null, selected = null, config = null, polling = false, submitting = false;
@@ -45,7 +40,18 @@ document.querySelectorAll('[data-view]').forEach((button) => {
   button.onkeydown = (event) => {if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {event.preventDefault(); const tabs = [...document.querySelectorAll('[data-view]')]; const index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (tabs.indexOf(button) + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length; tabs[index].focus(); tabs[index].click(); tabs[index].scrollIntoView({block: 'nearest', inline: 'nearest'});}};
 });
 initializeShell(storage);
-function idea() {$('prompt').value = examples[Math.floor(Math.random() * examples.length)]; updatePrompt(); switchView('generate'); $('prompt').focus();}
+function idea() {
+  const choices = examplePrompts.filter(example => example.prompt !== $('prompt').value);
+  const example = choices[Math.floor(Math.random() * choices.length)];
+  $('prompt').value = example.prompt;
+  $('width').value = example.width;
+  $('height').value = example.height;
+  $('steps').value = $('steps').defaultValue;
+  sizeHelp();
+  updatePrompt();
+  switchView('generate');
+  $('prompt').focus();
+}
 ['examples', 'sample', 'empty-example'].forEach((id) => $(id).onclick = idea);
 function updatePrompt() {$('characters').textContent = `${$('prompt').value.length} / 4000`;}
 function adapterChanged() {
