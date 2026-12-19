@@ -344,8 +344,8 @@
   "✧ Give me an idea": "✧ Podsuń pomysł",
   "✧ Try a prompt": "✧ Wypróbuj opis",
   "FLUX.3 Image Klein": "FLUX.3 Image Klein",
-  "FLUX.3 Image Klein Studio releases": "Wydania FLUX.3 Image Klein Studio",
-  "FLUX.3 Image Klein Studio · Experimental local image generation": "FLUX.3 Image Klein Studio · Eksperymentalne lokalne generowanie obrazów",
+  "Hangry Labs Image Studio releases": "Wydania Hangry Labs Image Studio",
+  "Hangry Labs Image Studio · Experimental local image generation": "Hangry Labs Image Studio · Eksperymentalne lokalne generowanie obrazów",
   "Backend": "Silnik",
   "VAE tiling": "Kafelkowanie VAE",
   "Off": "Wyłączone",
@@ -354,5 +354,6 @@
   "Tiled resolutions": "Rozdzielczości z kafelkowaniem",
   "Enter comma-separated sizes as width x height.": "Podaj rozmiary jako szerokość x wysokość, oddzielając je przecinkami.",
   "Save generation settings": "Zapisz ustawienia generowania",
-  "Generation settings saved.": "Zapisano ustawienia generowania."
+  "Generation settings saved.": "Zapisano ustawienia generowania.",
+  "Model files download on first use.": "Pliki modelu pobierają się przy pierwszym użyciu."
 }

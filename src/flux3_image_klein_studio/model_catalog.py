@@ -6,6 +6,9 @@ Backend = Literal["gguf", "nvfp4"]
 
 DEFAULT_BACKEND = "gguf"
 DEFAULT_VAE_TILE_SIZE = 1024
+FLUX_LICENSE_URL = (
+    "https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/LICENSE.md"
+)
 BACKENDS = ("gguf", "nvfp4")
 MODEL_ID = "unsloth/flux-3-image-klein-GGUF"
 MODEL_REVISION = "12ef13ce920d53f45fe805093910c899668b9e76"

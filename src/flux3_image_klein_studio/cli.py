@@ -4,11 +4,12 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 import threading
 from pathlib import Path
 from uuid import uuid4
 
-from .model_catalog import BACKENDS, DEFAULT_BACKEND
+from .model_catalog import BACKENDS, DEFAULT_BACKEND, FLUX_LICENSE_URL
 
 DEFAULT_PROMPT = "A glass robot tending orchids in a sunlit greenhouse, cinematic lighting, highly detailed"
 
@@ -106,6 +107,7 @@ def main():
     elif arguments.command == "download":
         from .model_assets import gguf_assets, lite_assets
 
+        print(f"Review the FLUX model terms at {FLUX_LICENSE_URL}", file=sys.stderr)
         print(gguf_assets(False) if arguments.backend == "gguf" else lite_assets(False))
     elif arguments.command == "doctor":
         if arguments.backend == "gguf":

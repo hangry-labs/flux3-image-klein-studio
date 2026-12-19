@@ -344,8 +344,8 @@
   "✧ Give me an idea": "✧ Gi meg en idé",
   "✧ Try a prompt": "✧ Prøv en beskrivelse",
   "FLUX.3 Image Klein": "FLUX.3 Image Klein",
-  "FLUX.3 Image Klein Studio releases": "FLUX.3 Image Klein Studio-utgivelser",
-  "FLUX.3 Image Klein Studio · Experimental local image generation": "FLUX.3 Image Klein Studio · Eksperimentell lokal bildegenerering",
+  "Hangry Labs Image Studio releases": "Hangry Labs Image Studio-utgivelser",
+  "Hangry Labs Image Studio · Experimental local image generation": "Hangry Labs Image Studio · Eksperimentell lokal bildegenerering",
   "Backend": "Motor",
   "VAE tiling": "VAE-fliser",
   "Off": "Av",
@@ -354,5 +354,6 @@
   "Tiled resolutions": "Oppløsninger med fliser",
   "Enter comma-separated sizes as width x height.": "Skriv inn kommaseparerte størrelser som bredde x høyde.",
   "Save generation settings": "Lagre genereringsinnstillinger",
-  "Generation settings saved.": "Genereringsinnstillingene er lagret."
+  "Generation settings saved.": "Genereringsinnstillingene er lagret.",
+  "Model files download on first use.": "Modellfilene lastes ned ved første bruk."
 }

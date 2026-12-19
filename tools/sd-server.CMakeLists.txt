@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.20)
+project(headless_sd_server LANGUAGES C CXX)
+
+find_package(Threads REQUIRED)
+set(SD_OPENSSL ON)
+
+# The pinned Linux CUDA image supplies the inference libraries. Compile the
+# matching HTTP executable separately so the frontend assets never enter it.
+add_library(stable-diffusion SHARED IMPORTED)
+set_target_properties(stable-diffusion PROPERTIES
+    IMPORTED_LOCATION /sd-libs/libstable-diffusion.so
+    INTERFACE_INCLUDE_DIRECTORIES "${PROJECT_SOURCE_DIR}/include;${PROJECT_SOURCE_DIR}/thirdparty"
+    # The NVIDIA container runtime injects libcuda.so.1 when the GPU is enabled.
+    INTERFACE_LINK_OPTIONS "LINKER:-rpath-link,/sd-libs;LINKER:-rpath-link,/sd-libs/lib;LINKER:--allow-shlib-undefined"
+)
+
+add_subdirectory(examples EXCLUDE_FROM_ALL)

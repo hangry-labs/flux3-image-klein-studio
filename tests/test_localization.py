@@ -85,6 +85,9 @@ class LocalizationTests(unittest.TestCase):
                         client.get(f"/static/locales/{locale}.json").status_code, 200
                     )
                 self.assertEqual(client.get("/pt").status_code, 404)
+                terms = client.get("/licenses/models/FLUX-Kommunity-License.md")
+                self.assertEqual(terms.status_code, 200)
+                self.assertIn("FLUX Kommunity License", terms.text)
                 self.assertEqual(client.get("/v1/models").status_code, 200)
                 self.assertEqual(client.get("/health/ready").status_code, 200)
                 self.assertEqual(client.get("/openapi.json").status_code, 200)

@@ -1,4 +1,4 @@
-# FLUX.3 Image Klein Studio
+# Hangry Labs Image Studio
 
 Utviklingsversjon for lokal bildegenerering med FLUX.3 Image Klein.
 

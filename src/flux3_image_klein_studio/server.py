@@ -36,6 +36,7 @@ from .references import ReferenceStore, MAX_REQUEST_BYTES
 
 STATIC = Path(__file__).with_name("static")
 ASSETS = Path(__file__).resolve().parents[2] / "assets"
+MODEL_LICENSES = ASSETS.parent / "licenses" / "models"
 TERMINAL = {"completed", "failed", "cancelled"}
 PRESETS = [
     (1024, 1024),
@@ -337,7 +338,7 @@ def create_app(root=Path("/app/persistent/outputs/studio")):
                 gpu.thread.join(timeout=5)
 
     app = FastAPI(
-        title="FLUX.3 Image Klein Studio",
+        title="Hangry Labs Image Studio",
         version=__version__,
         lifespan=lifespan,
         docs_url=None,
@@ -612,5 +613,8 @@ def create_app(root=Path("/app/persistent/outputs/studio")):
     app.add_middleware(DisconnectMonitor)
     app.mount("/mcp", mcp_app, name="mcp")
     app.mount("/assets", StaticFiles(directory=ASSETS), name="assets")
+    app.mount(
+        "/licenses/models", StaticFiles(directory=MODEL_LICENSES), name="model-licenses"
+    )
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
     return app

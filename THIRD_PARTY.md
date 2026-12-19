@@ -10,11 +10,11 @@ This inventory does not assign one blanket license to the eventual container dis
 | GGUF text encoder | [Qwen3-VL-4B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF) |
 | Lite NVFP4 checkpoint and VAE | [Lite Infer FLUX.3 Image Klein](https://huggingface.co/lite-infer/flux-3-image-klein-nunchaku-lite-nvfp4-r32) |
 | Base model | [Black Forest Labs FLUX.3 Image Klein](https://huggingface.co/black-forest-labs/flux-3-image-klein) |
-| GGUF inference runtime | [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) and its ggml submodule |
+| GGUF inference runtime | [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) and its ggml submodule, MIT |
 | CUDA kernel | [Nunchaku Lite kernels](https://huggingface.co/kernels/rootonchair/nunchaku-lite-kernels) |
 | Torch inference libraries | [Diffusers](https://github.com/huggingface/diffusers), [Transformers](https://github.com/huggingface/transformers), [bitsandbytes](https://github.com/bitsandbytes-foundation/bitsandbytes), [PyTorch](https://github.com/pytorch/pytorch), [Torchvision](https://github.com/pytorch/vision) |
 
-The Linux GGUF build uses the upstream CUDA image pinned by manifest digest in [Dockerfile](Dockerfile). The source revision is `4aaf34b9868d73d60405e241e1f448428e38f941`. MIT notices for stable-diffusion.cpp and ggml are included with the application. The CUDA libraries and other notices retain their upstream terms.
+The Linux GGUF runtime builds `sd-server` from stable-diffusion.cpp revision `4aaf34b9868d73d60405e241e1f448428e38f941` with `SD_SERVER_BUILD_FRONTEND=OFF` and links the matching pinned upstream inference libraries. The runtime ships its model and image API and the Studio provides the browser interface. The build collects native notices in `/app/licenses/stable-diffusion-cpp`, including libwebm, libwebp, CUTLASS, utf8proc, darts-clone, SageAttention, Oniguruma, stb, cpp-httplib, nlohmann/json and OpenSSL. The copied CUDA 12.6 and NCCL runtime libraries retain their upstream terms. [CUDA 12.6.3 EULA](licenses/NVIDIA-cuda-12.6.3-EULA.pdf)
 
 The browser server uses [FastAPI](https://github.com/fastapi/fastapi) and
 [Uvicorn](https://github.com/encode/uvicorn), retaining their MIT and BSD-3-Clause
@@ -23,25 +23,34 @@ its product artwork and Hangry Labs logo are brand assets supplied for the proje
 The agent endpoint uses the MIT-licensed [official MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk).
 
 Installed packages and the Python/Debian base image retain their upstream license
-files. The downloaded model snapshot includes LICENSE.md. Kernel files are acquired
-separately through the Hugging Face cache. Review complete transitive dependencies
-and redistribution notices before publishing a container release or baking weights
-into an image. Model licensing does not assign a license to this application's source.
+files. The image downloads model data on demand into the user's persistent cache.
+The Studio links to model terms before generation. The GGUF download keeps the
+pinned Unsloth and Lite license and attribution files in the Hugging Face cache.
+The Lite snapshot includes its license, notice, modification and Qwen license files.
+Kernel files are acquired separately. [Model terms and attribution](licenses/models/README.md)
 
 
 ## Container publication evidence
 
-The local full build can prefetch both model profiles and the pinned Linux kernel.
-The tiny build fetches requested assets into the persistent cache when needed.
-Public Docker Hub tags use the tiny build. Model use and distribution are governed by the FLUX Kommunity License and the terms of the relevant component. [FLUX Kommunity License](https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/LICENSE.md)
+Docker Hub uses a weight-free image. Operators can populate its persistent volume before first inference with `task model:download` or the Docker `download` command. Model use and distribution are governed by the FLUX Kommunity License and the terms of the relevant component. [FLUX Kommunity License](https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/LICENSE.md)
 The [benchmark guide](benchmarks/README.md) lists the tested pins.
-Both variants include `/app/licenses/runtime/inventory.json`, Python/Debian
-license files and source-package identities. The workflow collects exact Debian
-sources and reviewed wheel sources and bundles them in both application images
-at `/app/runtime-sources`. There is no separate source image. The bundled
-manifest and checksums describe the evidence;
-they are not automatic legal approval. CUDA/NVIDIA components retain their own
-redistribution terms. Source collection does not relicense the combined image.
+The image includes `/app/licenses/runtime/inventory.json`, Python and Debian
+license files, and exact Debian and reviewed wheel source archives under
+`/app/runtime-sources`. Those files accompany the binary distribution. The manifest
+binds the payload to the dependency inventory. CUDA and other NVIDIA components
+retain their own redistribution terms.
+
+The same layer that installs Triton excludes `ptxas`, `ptxas-blackwell`,
+`cuobjdump`, `nvdisasm`, Triton's vendored CUPTI profiling libraries, and CUDA
+compiler headers other than the driver header `cuda.h`. The standalone CUPTI
+wheel retains `libcupti`, which PyTorch links, and drops the separate checkpoint,
+performance and PC-sampling tools. The runtime retains
+Triton's MIT notice and ships driver/runtime library notices separately from the
+application license. The NVIDIA CUDA runtime wheels including cuDNN, cuSPARSELt,
+NCCL and NVSHMEM keep the license files supplied by their packages under
+`/app/licenses/runtime/python/`. [Triton 3.8.0 license](https://github.com/triton-lang/triton/blob/v3.8.0/LICENSE) · [CUDA Toolkit terms](https://docs.nvidia.com/cuda/archive/13.0.3/eula/index.html) · [cuDNN terms](https://docs.nvidia.com/deeplearning/cudnn/latest/reference/eula.html) · [cuSPARSELt terms](https://docs.nvidia.com/cuda/cusparselt/license.html)
+
+The bundled NVSHMEM 3.4.5 notices also include the release's SDK supplement and third-party attributions. Pillow includes FreeType and its notices. [NVSHMEM 3.4.5 license](licenses/NVIDIA-NVSHMEM-3.4.5.txt) · [FreeType licensing](https://freetype.org/license.html)
 
 The torch 2.14 CUDA wheel's libgomp ELF build ID matches AlmaLinux
 `gcc-8.5.0-28.el8_10.alma.1`; the debuglink identifies the same build. The wheel's

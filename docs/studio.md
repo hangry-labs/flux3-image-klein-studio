@@ -1,6 +1,6 @@
-# Running FLUX.3 Image Klein Studio
+# Running Hangry Labs Image Studio
 
-Use `task ui` from the repository root, then open `http://127.0.0.1:7861`. Compose exposes the studio on loopback and accepts a `STUDIO_PORT` override. It uses an NVIDIA GPU and a dedicated `flux3_image_klein_studio_data` volume. Model provisioning uses pinned snapshots, with separate model and kernel caches.
+Use `task ui` from the repository root, then open `http://127.0.0.1:7861`. Compose exposes the studio on loopback and accepts a `STUDIO_PORT` override. It uses an NVIDIA GPU and a dedicated `flux3_image_klein_studio_data` volume. First use of each backend downloads pinned model files into that volume. The UI links to the model terms before generation. [Model terms and attribution](../licenses/models/README.md)
 
 ## Generation settings
 
@@ -18,6 +18,6 @@ python -m flux3_image_klein_studio generate --backend gguf --width 1024 --height
 python -m flux3_image_klein_studio generate --backend nvfp4 --vae-tiling --output-dir outputs
 ```
 
-Set `PYTHONPATH=src` for a source checkout. The Docker image bundles `sd-server` from the pinned Linux CUDA container published by stable-diffusion.cpp. On Windows, set `STUDIO_SD_SERVER` to the CUDA executable and install the dependencies in `requirements-ui.txt` plus Pillow and `huggingface-hub`. `STUDIO_GGUF_MODEL_DIR` can point at a directory containing `transformer.gguf`, `text-encoder-qwen.gguf`, and `vae.safetensors`. Provision pinned assets with `download` or use an existing cache before setting `STUDIO_OFFLINE=1`.
+Set `PYTHONPATH=src` for a source checkout. The Docker image builds `sd-server` with CUDA from pinned stable-diffusion.cpp source and uses its HTTP API behind the Hangry Labs UI. On Windows, set `STUDIO_SD_SERVER` to the CUDA executable and install the dependencies in `requirements-ui.txt` plus Pillow and `huggingface-hub`. `STUDIO_GGUF_MODEL_DIR` can point at a directory containing `transformer.gguf`, `text-encoder-qwen.gguf`, and `vae.safetensors`. Provision pinned assets with `download` or use an existing cache before setting `STUDIO_OFFLINE=1`.
 
 For an offline local Lite snapshot, set `STUDIO_LITE_MODEL_DIR` to the model root and `STUDIO_LITE_KERNEL_DIR` to the kernel snapshot root containing `build/torch214-cxx11-cu130-x86_64-linux/`. The runtime verifies the kernel files before loading them.

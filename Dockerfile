@@ -1,12 +1,22 @@
 # syntax=docker/dockerfile:1
-# Official Linux CUDA build of stable-diffusion.cpp 4aaf34b9868d73d60405e241e1f448428e38f941.
-FROM ghcr.io/leejet/stable-diffusion.cpp@sha256:a0abbc4340b1e52f73112b59b171eb57e0d284538dfbfa006741e521c7d400ac AS gguf-assets
+# CUDA 12.6.3 runtime libraries from the upstream image for the same source revision.
+FROM ghcr.io/leejet/stable-diffusion.cpp@sha256:a0abbc4340b1e52f73112b59b171eb57e0d284538dfbfa006741e521c7d400ac AS gguf-cuda-runtime
 RUN mkdir -p /sd-runtime/lib \
-    && cp -a /sd.cpp/bin/. /sd-runtime/ \
+    && cp -a /sd.cpp/bin/lib*.so* /sd.cpp/bin/sd-cli /sd-runtime/ \
     && cp -L /usr/local/cuda/lib64/libcudart.so.12 /usr/local/cuda/lib64/libcublas.so.12 \
       /usr/local/cuda/lib64/libcublasLt.so.12 /sd-runtime/lib/ \
     && nccl="$(ldconfig -p | awk '$1 == "libnccl.so.2" { print $NF; exit }')" \
     && cp -L "$nccl" /sd-runtime/lib/
+
+FROM ubuntu:24.04@sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a AS gguf-assets
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends build-essential ca-certificates ccache cmake git libssl-dev ninja-build \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /sd.cpp
+COPY --from=gguf-cuda-runtime /sd-runtime/ /sd-libs/
+COPY tools/build_sd_server.sh /build_sd_server.sh
+COPY tools/sd-server.CMakeLists.txt /sd-server.CMakeLists.txt
+RUN --mount=type=cache,target=/root/.cache/ccache sh /build_sd_server.sh
 
 FROM python:3.13-slim@sha256:2d44738ebf4ce5f63b9d9ea871e9c7cfdc0426f7b0c97cac915fd88ded1d86bb AS dependencies
 ENV PYTHONUNBUFFERED=1 \
@@ -23,8 +33,12 @@ ENV PYTHONUNBUFFERED=1 \
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements.txt requirements.lock ./
-RUN --mount=type=cache,target=/root/.cache/pip python -m pip install -r requirements.lock && python -m pip check
-# Triton's bundled CUDA compiler needs a C compiler for its small driver launcher.
+COPY tools/prune_triton.py /build/prune_triton.py
+# Install and prune in the same layer so the discarded wheel files are never shipped.
+RUN --mount=type=cache,target=/root/.cache/pip python -m pip install -r requirements.lock \
+    && python /build/prune_triton.py \
+    && python -m pip check
+# The Python CUDA runtime can build a small host-side driver launcher.
 RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev && rm -rf /var/lib/apt/lists/*
 COPY requirements-ui.lock ./requirements-ui.lock
 RUN --mount=type=cache,target=/root/.cache/pip python -m pip install -r requirements-ui.lock && python -m pip check
@@ -35,7 +49,7 @@ ARG VCS_REF=unknown
 ARG BUILD_DATE=unknown
 ARG IMAGE_VERSION=dev
 ENV STUDIO_BUILD_ID=$VCS_REF STUDIO_BUILD_DATE=$BUILD_DATE STUDIO_IMAGE_VERSION=$IMAGE_VERSION
-LABEL org.opencontainers.image.title="FLUX.3 Image Klein Studio" \
+LABEL org.opencontainers.image.title="Hangry Labs Image Studio" \
       org.opencontainers.image.source="https://github.com/hangry-labs/flux3-image-klein-studio" \
       org.opencontainers.image.revision=$VCS_REF \
       org.opencontainers.image.created=$BUILD_DATE \
@@ -62,9 +76,10 @@ RUN sed -i 's/Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/debian.so
 
 FROM runtime-base AS runtime
 COPY --from=source-assets /app/runtime-sources /app/runtime-sources/
+COPY --from=gguf-cuda-runtime /sd-runtime/ /opt/stable-diffusion-cpp/
 COPY --from=gguf-assets /sd-runtime/ /opt/stable-diffusion-cpp/
-COPY --from=gguf-assets /usr/share/licenses/sd.cpp/ /app/licenses/stable-diffusion-cpp/
-COPY --from=gguf-assets /usr/share/doc/libnccl2/copyright /app/licenses/stable-diffusion-cpp/NCCL.txt
+COPY --from=gguf-assets /sd-notices/ /app/licenses/stable-diffusion-cpp/
+COPY --from=gguf-cuda-runtime /usr/share/doc/libnccl2/copyright /app/licenses/stable-diffusion-cpp/NCCL.txt
 RUN set -eu; \
     linked="$(LD_LIBRARY_PATH=/opt/stable-diffusion-cpp/lib ldd /opt/stable-diffusion-cpp/libggml-cuda.so)"; \
     missing="$(printf '%s\n' "$linked" | awk '/not found/ && $1 != "libcuda.so.1" { print $1 }')"; \
@@ -92,11 +107,7 @@ COPY src/flux3_image_klein_studio/model_catalog.py src/flux3_image_klein_studio/
 COPY tools/prefetch_models.py ./tools/prefetch_models.py
 
 FROM model-metadata AS model-pins
-RUN --network=none python tools/prefetch_models.py --pins-only --output /model-pins.json
-
-FROM model-metadata AS model-assets
-ENV HF_HOME=/opt/klein-models/huggingface
-RUN python tools/prefetch_models.py
+RUN --network=none python tools/prefetch_models.py --output /model-pins.json
 
 FROM scratch AS evidence
 COPY --from=runtime /app/licenses /licenses/
@@ -104,24 +115,6 @@ COPY --from=runtime /app/LICENSE /LICENSE
 COPY --from=runtime /app/NOTICE /NOTICE
 COPY --from=source-assets /app/runtime-sources/manifest.json /source-manifest.json
 COPY --from=model-pins /model-pins.json /model-pins.json
-
-FROM model-assets AS baked
-COPY --from=runtime /app /app
-COPY --from=runtime /opt/stable-diffusion-cpp /opt/stable-diffusion-cpp
-ARG VCS_REF=unknown
-ARG BUILD_DATE=unknown
-ARG IMAGE_VERSION=dev
-ENV HF_HOME=/app/persistent/huggingface STUDIO_DEFAULT_OFFLINE=0 STUDIO_IMAGE_FLAVOR=full \
-    STUDIO_SD_SERVER=/opt/stable-diffusion-cpp/sd-server \
-    STUDIO_BUILD_ID=$VCS_REF STUDIO_BUILD_DATE=$BUILD_DATE STUDIO_IMAGE_VERSION=$IMAGE_VERSION
-LABEL org.opencontainers.image.title="FLUX.3 Image Klein Studio" \
-      org.opencontainers.image.source="https://github.com/hangry-labs/flux3-image-klein-studio" \
-      org.opencontainers.image.revision=$VCS_REF \
-      org.opencontainers.image.created=$BUILD_DATE \
-      org.opencontainers.image.version=$IMAGE_VERSION
-ENTRYPOINT ["python", "-m", "flux3_image_klein_studio.container_entrypoint"]
-EXPOSE 7860
-CMD ["serve", "--host", "0.0.0.0", "--output-dir", "/app/persistent/outputs/studio"]
 
 FROM runtime AS tiny
 ENV STUDIO_DEFAULT_OFFLINE=0 STUDIO_IMAGE_FLAVOR=tiny

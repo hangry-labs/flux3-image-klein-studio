@@ -344,8 +344,8 @@
   "✧ Give me an idea": "✧ 给我灵感",
   "✧ Try a prompt": "✧ 试用提示词",
   "FLUX.3 Image Klein": "FLUX.3 Image Klein",
-  "FLUX.3 Image Klein Studio releases": "FLUX.3 Image Klein Studio 版本发布",
-  "FLUX.3 Image Klein Studio · Experimental local image generation": "FLUX.3 Image Klein Studio · 实验性本地图片生成",
+  "Hangry Labs Image Studio releases": "Hangry Labs Image Studio 版本发布",
+  "Hangry Labs Image Studio · Experimental local image generation": "Hangry Labs Image Studio · 实验性本地图片生成",
   "Backend": "后端",
   "VAE tiling": "VAE 分块",
   "Off": "关闭",
@@ -354,5 +354,6 @@
   "Tiled resolutions": "启用分块的分辨率",
   "Enter comma-separated sizes as width x height.": "输入以逗号分隔的尺寸，格式为宽 x 高。",
   "Save generation settings": "保存生成设置",
-  "Generation settings saved.": "已保存生成设置。"
+  "Generation settings saved.": "已保存生成设置。",
+  "Model files download on first use.": "模型文件将在首次使用时下载。"
 }

@@ -1,6 +1,7 @@
 """Resolve pinned FLUX.3 assets or operator-supplied local snapshots."""
 
 import os
+from contextlib import suppress
 from pathlib import Path
 
 from .model_catalog import (
@@ -33,6 +34,13 @@ GGUF_FILES = {
         "vae/diffusion_pytorch_model.safetensors",
     ),
 }
+GGUF_NOTICES = (
+    (MODEL_ID, MODEL_REVISION, "LICENSE.md"),
+    (MODEL_ID, MODEL_REVISION, "NOTICE.md"),
+    (LITE_ID, LITE_REVISION, "LICENSE.md"),
+    (LITE_ID, LITE_REVISION, "NOTICE.md"),
+    (LITE_ID, LITE_REVISION, "MODIFICATIONS.md"),
+)
 
 
 def gguf_assets(offline):
@@ -44,6 +52,14 @@ def gguf_assets(offline):
             )
         return paths
     from huggingface_hub import hf_hub_download
+    from huggingface_hub.errors import LocalEntryNotFoundError
+
+    for repo, revision, file in GGUF_NOTICES:
+        # The image ships these texts too, so older offline model caches still work.
+        with suppress(LocalEntryNotFoundError):
+            hf_hub_download(
+                repo, file, revision=revision, local_files_only=offline, token=False
+            )
 
     return {
         name: Path(

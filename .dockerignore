@@ -12,6 +12,7 @@
 !src/**
 !assets/
 !assets/*.webp
+!assets/README.md
 !assets/ui/
 !assets/ui/*.webp
 !tests/

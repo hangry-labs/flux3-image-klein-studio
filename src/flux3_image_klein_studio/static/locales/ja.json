@@ -344,8 +344,8 @@
   "✧ Give me an idea": "✧ アイデアをもらう",
   "✧ Try a prompt": "✧ プロンプトを試す",
   "FLUX.3 Image Klein": "FLUX.3 Image Klein",
-  "FLUX.3 Image Klein Studio releases": "FLUX.3 Image Klein Studio のリリース",
-  "FLUX.3 Image Klein Studio · Experimental local image generation": "FLUX.3 Image Klein Studio · 実験的なローカル画像生成",
+  "Hangry Labs Image Studio releases": "Hangry Labs Image Studio のリリース",
+  "Hangry Labs Image Studio · Experimental local image generation": "Hangry Labs Image Studio · 実験的なローカル画像生成",
   "Backend": "バックエンド",
   "VAE tiling": "VAE タイル処理",
   "Off": "オフ",
@@ -354,5 +354,6 @@
   "Tiled resolutions": "タイル処理する解像度",
   "Enter comma-separated sizes as width x height.": "幅 x 高さの形式で、サイズをカンマ区切りで入力します。",
   "Save generation settings": "生成設定を保存",
-  "Generation settings saved.": "生成設定を保存しました。"
+  "Generation settings saved.": "生成設定を保存しました。",
+  "Model files download on first use.": "モデルファイルは初回使用時にダウンロードされます。"
 }

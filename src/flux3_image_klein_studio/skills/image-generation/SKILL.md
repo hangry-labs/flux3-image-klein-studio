@@ -1,6 +1,6 @@
 ---
 name: flux3-image-generation
-description: Generate or refine images in the local FLUX.3 Image Klein Studio.
+description: Generate or refine images in the local Hangry Labs Image Studio.
 ---
 
 Use `list_resolutions` to choose an enabled named output size. Use `generate_image` with a detailed scene prompt or `refine_image` with local reference images and an edit instruction. Use one to four ordered sources for the base-model editing flow. The studio schedules images on one GPU queue.

@@ -344,8 +344,8 @@
   "✧ Give me an idea": "✧ Give me an idea",
   "✧ Try a prompt": "✧ Try a prompt",
   "FLUX.3 Image Klein": "FLUX.3 Image Klein",
-  "FLUX.3 Image Klein Studio releases": "FLUX.3 Image Klein Studio releases",
-  "FLUX.3 Image Klein Studio · Experimental local image generation": "FLUX.3 Image Klein Studio · Experimental local image generation",
+  "Hangry Labs Image Studio releases": "Hangry Labs Image Studio releases",
+  "Hangry Labs Image Studio · Experimental local image generation": "Hangry Labs Image Studio · Experimental local image generation",
   "Backend": "Backend",
   "VAE tiling": "VAE tiling",
   "Off": "Off",
@@ -354,5 +354,6 @@
   "Tiled resolutions": "Tiled resolutions",
   "Enter comma-separated sizes as width x height.": "Enter comma-separated sizes as width x height.",
   "Save generation settings": "Save generation settings",
-  "Generation settings saved.": "Generation settings saved."
+  "Generation settings saved.": "Generation settings saved.",
+  "Model files download on first use.": "Model files download on first use."
 }

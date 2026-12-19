@@ -43,11 +43,6 @@ tasks:
     cmds:
       - docker build --target tiny --tag flux3-image-klein-studio:dev .
 
-  docker:build:full:
-    desc: Build a local image with pre-fetched model assets
-    cmds:
-      - docker build --target baked --tag flux3-image-klein-studio:full-dev .
-
   release:dry-run:
     desc: Preview the source release and next snapshot
     cmds:

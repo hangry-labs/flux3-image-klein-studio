@@ -1,8 +1,8 @@
-# FLUX.3 Image Klein Studio
+# Hangry Labs Image Studio
 
-**Publication status:** Development source. Use the local build commands in the repository while registry setup is in progress.
+**Publication status:** The replacement image requires a successful publishing workflow and a verified Docker Hub digest. The repository also documents local builds.
 
-The studio provides local NVIDIA GPU image generation, using GGUF Q4 by default and Nunchaku Lite NVFP4 as an option. The image downloads pinned model files into its persistent cache at first use. `latest` and `latest_tiny` point to the same image. See the [repository](https://github.com/hangry-labs/flux3-image-klein-studio) for source, documentation and benchmarks.
+The studio runs FLUX.3 Image Klein locally on NVIDIA GPUs using GGUF Q4 or Nunchaku Lite NVFP4. The image downloads pinned model files into its persistent volume at first use. `latest` and `latest_tiny` point to the same image. Review the model terms before downloading. [Model terms](https://github.com/hangry-labs/flux3-image-klein-studio/tree/main/licenses/models) · [Source and benchmarks](https://github.com/hangry-labs/flux3-image-klein-studio)
 
 Once the tag is available, you can prefetch the GGUF checkpoint and start the studio with the same cache volume.
 

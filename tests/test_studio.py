@@ -55,8 +55,14 @@ class StudioTests(unittest.TestCase):
                 "resolutions.js",
             ):
                 self.assertEqual(self.client.get("/static/" + file).status_code, 200)
-            for name in ("logo", "logo_horizontal", "mascot", "badge", "favicon"):
-                response = self.client.get(f"/assets/flux3_klein_{name}.webp")
+            for name in (
+                "studio_logo",
+                "studio_banner",
+                "studio_badge",
+                "flux3_klein_mascot",
+                "flux3_klein_favicon",
+            ):
+                response = self.client.get(f"/assets/{name}.webp")
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.headers["content-type"], "image/webp")
             for name in ("header", "mascot", "favicon"):
