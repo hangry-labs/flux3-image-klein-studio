@@ -20,13 +20,13 @@ The container targets Linux x86-64 with NVIDIA GPU access. Both backends were te
 
 ### Use the Docker Hub image
 
-Once `latest` is listed on Docker Hub, run the command below and open **http://localhost:7861**. The selected backend downloads pinned model files to the persistent volume on first use. Review the model terms before starting a generation. [Docker Hub tags](https://hub.docker.com/r/hangrylabs/flux3-image-klein-studio/tags) · [Model terms](licenses/models/README.md)
+To run the stable release, use the pinned image below and open **http://localhost:7861**. The selected backend downloads pinned model files to the persistent volume on first use. Review the model terms before starting a generation. [Docker Hub tags](https://hub.docker.com/r/hangrylabs/flux3-image-klein-studio/tags) · [Model terms](licenses/models/README.md)
 
 ```shell
-docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:latest
+docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:v1.0.0@sha256:e4ee20afb6f96c33e001d291426846dade5cd5a97a88fdf874524cd4c8371c8d
 ```
 
-`latest` and `latest_tiny` are aliases for the same on-demand image. Reuse the named volume when replacing the container to keep model caches, settings, and results saved to Gallery. [Container guide](docs/dockerhub.md)
+`v1.0.0` and `v1.0.0_tiny` refer to the same on-demand image. Use `latest` or `latest_tiny` for rolling builds from `main`. Reuse the named volume when replacing the container to keep model caches, settings, and results saved to Gallery. [Container guide](docs/dockerhub.md)
 
 ### Build from source
 
@@ -93,7 +93,7 @@ Development version after `v1.0.0`. Rolling `latest` and `latest_tiny` tags foll
 
 ### v1.0.0
 
-Source release `v1.0.0`. The source tag triggers container publication. Verify the Docker Hub index and add its digest-pinned deployment references before announcing availability.
+The verified `v1.0.0` image is available on Docker Hub. [Stable startup command](#use-the-docker-hub-image)
 
 - Generate and refine FLUX.3 images in the browser. Save images with reusable recipes and switch among six interface languages.
 - Use GGUF Q4 by default or choose Nunchaku Lite NVFP4 on compatible Blackwell GPUs. Turn on 1024-pixel VAE tiling for all jobs or selected resolutions when VRAM is tight.

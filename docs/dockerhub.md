@@ -12,10 +12,10 @@ Choose English, Norwegian Bokmål, Polish, Japanese, Simplified Chinese, or Span
 
 Use Docker with NVIDIA GPU access and Linux x86-64 containers. The Studio was tested on an RTX 5070 Ti with 16 GiB VRAM. Windows uses Docker Desktop with WSL 2 GPU support. Linux uses the NVIDIA Container Toolkit. [Windows setup](https://docs.docker.com/desktop/features/gpu/) · [Linux setup](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
 
-When `latest` is listed, run the command below and open **http://localhost:7861**. You can also build the image from source. [Docker Hub tags](https://hub.docker.com/r/hangrylabs/flux3-image-klein-studio/tags) · [Build from source](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/README.md#build-from-source)
+To run the stable release, use the pinned image below and open **http://localhost:7861**. You can also build the image from source. [Docker Hub tags](https://hub.docker.com/r/hangrylabs/flux3-image-klein-studio/tags) · [Build from source](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/README.md#build-from-source)
 
 ```shell
-docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:latest
+docker run -d --name flux3-image-klein-studio --restart unless-stopped --gpus all --init -p 127.0.0.1:7861:7860 -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:v1.0.0@sha256:e4ee20afb6f96c33e001d291426846dade5cd5a97a88fdf874524cd4c8371c8d
 ```
 
 Review the model terms, then describe an image and select **Generate image**. The first use of each backend downloads the pinned files into the mounted volume. It can also take longer while the model loads and CUDA kernels initialize. [Model terms](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/licenses/models/README.md)
@@ -34,12 +34,12 @@ Select **Send to Refine** on a result or open the Refine tab and choose a refere
 
 ## Keep your work
 
-Reuse `flux3_image_klein_studio_data` mounted at `/app/persistent` when replacing the container. It holds model caches, settings, and results explicitly saved to Gallery. Unsaved previews are temporary. Deleting the volume deletes its saved contents.
+Reuse `flux3_image_klein_studio_data` mounted at `/app/persistent` when replacing the container. It holds model caches and settings. With `docker run`, saved Gallery images and recipes are under `/app/persistent/outputs/studio` in the named volume. With Compose, they are under `outputs/studio/` on the host. Unsaved previews are temporary.
 
 To download the default backend before your first generation, use the same volume. Once the desired backend has been cached, you can add `-e STUDIO_OFFLINE=1` to the start command.
 
 ```shell
-docker run --rm -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:latest download --backend gguf
+docker run --rm -v flux3_image_klein_studio_data:/app/persistent hangrylabs/flux3-image-klein-studio:v1.0.0@sha256:e4ee20afb6f96c33e001d291426846dade5cd5a97a88fdf874524cd4c8371c8d download --backend gguf
 ```
 
 ## Apps and agents
@@ -53,6 +53,6 @@ Use `http://localhost:7861/v1` for the Images API with model alias `flux3-image-
 | `latest`, `latest_tiny` | Two aliases for the same on-demand image built from `main` |
 | Versioned tags such as `v1.0.0`, `v1.0.0_tiny` | Matching aliases once the corresponding source release is published |
 
-**Publication status:** source release `v1.0.0` prepares the versioned on-demand image tags. Availability requires a successful publishing workflow and a verified Docker Hub digest.
+**Publication status:** `v1.0.0` and `v1.0.0_tiny` are available on Docker Hub and point to the same verified image index.
 
 Generate locally after downloading the assets. Apache-2.0 covers the Studio code. Models and other components retain their own terms. [Source repository](https://github.com/hangry-labs/flux3-image-klein-studio) · [Release workflow](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/docs/RELEASING.md) · [Third-party notices](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/THIRD_PARTY.md) · [Model terms](https://github.com/hangry-labs/flux3-image-klein-studio/blob/main/licenses/models/README.md)
