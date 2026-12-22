@@ -1,6 +1,6 @@
 # Third-party components
 
-Application code is licensed under [Apache-2.0](LICENSE). The application uses the
+Hangry Labs application code is licensed under [Apache 2.0-NC](LICENSE). The application uses the
 following model and runtime components, which retain their own licenses and notices.
 This inventory does not assign one blanket license to the eventual container distribution.
 

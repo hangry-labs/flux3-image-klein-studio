@@ -2,7 +2,7 @@ Hangry Labs Image Studio
 Derived from FLUX.2 Klein Studio.
 Copyright 2026 Hangry Labs contributors.
 
-Application code is licensed under the Apache License, Version 2.0; see LICENSE.
+Hangry Labs application code is licensed under Apache 2.0-NC. See LICENSE.
 Model, dependency and adapted code retain their own terms and notices; see
 THIRD_PARTY.md and licenses/.
 

@@ -54,4 +54,4 @@ Bilde-API-et ligger på `/v1` og bruker modellnavnet `flux3-image-klein`. MCP er
 
 ## Vilkår og lisenser
 
-Bildegenereringen kjører lokalt. Studio-koden har Apache-2.0-lisens. Modeller og tredjepartskomponenter har egne vilkår. [Modellvilkår](../licenses/models/README.md) · [Tredjepartsmerknader](../THIRD_PARTY.md)
+Bildegenereringen kjører lokalt. Studio-koden har Apache 2.0-NC-lisens. Modeller og tredjepartskomponenter har egne vilkår. [Modellvilkår](../licenses/models/README.md) · [Tredjepartsmerknader](../THIRD_PARTY.md)

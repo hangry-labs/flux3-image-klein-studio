@@ -54,4 +54,4 @@ La API de imágenes está en `/v1` y usa el nombre de modelo `flux3-image-klein`
 
 ## Condiciones y licencias
 
-La generación se realiza localmente. El código de Studio tiene licencia Apache-2.0. Los modelos y los componentes de terceros tienen sus propias condiciones. [Condiciones del modelo](../licenses/models/README.md) · [Avisos de terceros](../THIRD_PARTY.md)
+La generación se realiza localmente. El código de Studio tiene licencia Apache 2.0-NC. Los modelos y los componentes de terceros tienen sus propias condiciones. [Condiciones del modelo](../licenses/models/README.md) · [Avisos de terceros](../THIRD_PARTY.md)

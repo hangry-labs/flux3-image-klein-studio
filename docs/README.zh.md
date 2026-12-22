@@ -54,4 +54,4 @@ docker compose up --build -d studio
 
 ## 使用条款和许可证
 
-图像在本地生成。Studio 代码采用 Apache-2.0 许可证。模型和第三方组件各自适用相应条款。 [模型使用条款](../licenses/models/README.md) · [第三方声明](../THIRD_PARTY.md)
+图像在本地生成。Studio 代码采用 Apache 2.0-NC 许可证。模型和第三方组件各自适用相应条款。 [模型使用条款](../licenses/models/README.md) · [第三方声明](../THIRD_PARTY.md)

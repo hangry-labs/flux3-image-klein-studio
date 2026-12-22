@@ -54,4 +54,4 @@ Interfejs obrazów znajduje się pod `/v1` i używa nazwy modelu `flux3-image-kl
 
 ## Warunki i licencje
 
-Generowanie odbywa się lokalnie. Kod Studio jest objęty licencją Apache-2.0. Modele i komponenty zewnętrzne mają własne warunki. [Warunki modelu](../licenses/models/README.md) · [Informacje o komponentach zewnętrznych](../THIRD_PARTY.md)
+Generowanie odbywa się lokalnie. Kod Studio jest objęty licencją Apache 2.0-NC. Modele i komponenty zewnętrzne mają własne warunki. [Warunki modelu](../licenses/models/README.md) · [Informacje o komponentach zewnętrznych](../THIRD_PARTY.md)

@@ -73,7 +73,7 @@ Memory, speed, and fixed-seed checks have separate reports. Compare the backends
 
 `task validate` checks source, release metadata, localization, and benchmark artifacts. `task docker:test-build` runs the CPU tests in the container build. [Validation](docs/validation.md) · [Build and release workflow](docs/RELEASING.md)
 
-The Apache-2.0 license covers the Studio application. Models, third-party software, and branded artwork have their own terms. [Application license](LICENSE) · [Notices](NOTICE) · [Third-party inventory](THIRD_PARTY.md) · [Model terms](licenses/models/README.md) · [Artwork](assets/README.md)
+Apache 2.0-NC covers the Hangry Labs Studio application. Models, third-party software, and branded artwork have their own terms. [Application license](LICENSE) · [Notices](NOTICE) · [Third-party inventory](THIRD_PARTY.md) · [Model terms](licenses/models/README.md) · [Artwork](assets/README.md)
 
 ## Version history
 
